@@ -16,6 +16,7 @@
 | `CONTEXT.md` (this file) | Every session — architecture, rules, pending |
 | `CONTEXT_HOMEPAGE.md` | Working on `/` or `#homeMobile` |
 | `CONTEXT_RESEARCH.md` | Working on `/research`, NSFG, MEPS, or OGN analysis |
+| `CONTEXT_CHINA_BIOSIMILAR_GLOBAL.md` + `CHINA_BIOSIMILAR_ARTICLE_DEMO.html` | First piece of the "中企出海" series (biosimilars) — framework stage. **Local only, deliberately not committed** (draft; the repo is on GitHub) |
 | `CONTEXT_CHINA_PHARMA_GLOBAL.md` | Continuing the China pharma "出海" Industry Analysis piece (framework discussion stage, not yet written) |
 | `CONTEXT_S2_CAPITAL.md` | Working on `/capital` (S² Capital): data model, trade ledger, live prices, benchmarks, design rules |
 | `CODEX_WRITING.md` | Taking over Wandering from Codex |
@@ -109,6 +110,14 @@ public/                            # Static assets + standalone HTML analysis pa
 | 06 | `/capital` | S² Capital | public |
 
 Protected routes also: `/explorer` (🔒), `/cv` (🔒).
+
+---
+
+## Session 91 summary (2026-11-25)
+- **Nature:** Engadin +2 (Val Roseg); Rigi +6; Caumasee −3; Matterhorn −7. **Open:** user also listed Matterhorn #13 = DSC08211, which is the cover — kept until the user confirms and names a new cover.
+- **Homepage:** hidden knitting button → `/yarn` (placeholder, noindex, out of Pagefind); 2-line tagline; content lifted off the bottom; tablet/phone fixes via container queries; night strip reworked (hidden lamp, lamp lights whole room, cats 80 % on the bottom edge, lamp 130 %, small cat yellow-green eyes). Details → `CONTEXT_HOMEPAGE.md`.
+- **Knitting section idea:** user decided on an easter-egg entry (not in nav/homepage modules). `/yarn` waits for the user's knitting photos + notes.
+- **Cleanup** done (see Pending → Low priority).
 
 ---
 
@@ -215,7 +224,7 @@ All 40 real pages checked headless at 375 / 390 (phone) and 768 / 1024 (iPad), p
 ### Low priority
 - [ ] **S² Capital** — see `CONTEXT_S2_CAPITAL.md` §10 (reset demo data first)
 - [ ] **S² stock table** — fill the 29 Beijing SE CAGR cells once Tencent's kline API stops blocking us (see `CONTEXT_S2_CAPITAL.md`)
-- [ ] **Cleanup** — delete experiment files in `public/` (color-preview, font-preview, compare-*, opt-*, preview-v*); see `HANDOFF_CLAUDE.md` §Content Architecture. Also 4 stale orphan JSON files found s84: `public/data/meps_utilization.json`, `meps_insurance.json`, `meps_health_status.json`, `meps_expenditures.json` (June 7, pre-25-section format) — not referenced anywhere in `src/` or `public/*.html`.
+- [x] **Cleanup** (s91, 2026-11-25) — deleted the `public/` experiment pages (color/font preview, compare-*, opt-*, preview-v*), 4 orphan pre-June MEPS JSONs (`meps_utilization/insurance/health_status/expenditures.json`), 4 unused homepage ferris photo variants, the stray `n` file and 8 one-off S² agenda `.docx` scripts. Each checked unreferenced first.
 
 ---
 

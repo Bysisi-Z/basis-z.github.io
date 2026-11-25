@@ -111,13 +111,7 @@
   - All MEPS pages: `meps-hrt-method.html`, `meps-pcsk9-demo.html`, `meps-reports.html`
   - `organon-stock-analysis.html` — OGN industry case study
 
-- **Files that are old experiments and can be safely deleted:**
-  - `public/color-preview.html` — design color tool
-  - `public/font-preview.html` — design font tool
-  - `public/compare-a.html`, `public/compare-b.html` — color scheme comparison
-  - `public/opt-a.html`, `public/opt-b.html`, `public/opt-c.html`, `public/opt-d.html` — layout optimization tests
-  - `public/preview-v1.html`, `public/preview-v2.html`, `public/preview-v3.html`, `public/preview-v4.html` — homepage design previews
-  - `public/images/homepage-ferris-night.png`, `homepage-ferris-night2.png`, `homepage-ferris-wide.png`, `homepage-ferris.jpeg` — older homepage photo variants (only `homepage-ferris-original.jpeg` is used in production)
+- **Old experiment files:** all deleted s91 (2026-11-25) — `color-preview`, `font-preview`, `compare-a/b`, `opt-a…d`, `preview-v1…v4` (.html) and the unused homepage photo variants `homepage-ferris-night.png`, `-night2.png`, `-wide.png`, `homepage-ferris.jpeg`.
 
 ---
 
@@ -186,7 +180,7 @@
   2. **Private images:** accept security-by-obscurity for `/images/explorer-profile.jpg` etc., or add auth on image paths?
   3. **Organon case study:** stay as `public/organon-stock-analysis.html` in main site, or move to `public/research/` subdirectory as the industry section grows?
   4. **`?dbg=1`:** remove from middleware now? (low risk to remove, just cleanup)
-  5. **Old preview files:** delete `color-preview.html`, `font-preview.html`, `compare-*.html`, `opt-*.html`, `preview-v*.html`?
+  5. ~~**Old preview files**~~ — deleted s91.
   6. **Explorer bento:** when to fill Books, Food, Outdoor Stats modules?
   7. **Writing `[slug].astro`:** build a shared template, or keep essays as individual `.astro` files?
 
@@ -214,13 +208,7 @@ Pages `/career`, `/explorer`, `/cv` are protected by the Cloudflare middleware. 
 Current protection is **security by obscurity** — URLs aren't exposed on any public page. To truly protect them, image paths would also need auth (e.g., adding `/images/private/*` to the middleware's `isProtected` list, or Cloudflare Access). Decide with user before acting.
 
 ### 3. public/preview-*、opt-*、compare-* 是否还能删？
-**Yes, safe to delete.** These are design experiment files from earlier sessions, not referenced by any production page or nav link:
-- `color-preview.html`, `font-preview.html`
-- `compare-a.html`, `compare-b.html`
-- `opt-a.html`, `opt-b.html`, `opt-c.html`, `opt-d.html`
-- `preview-v1.html`, `preview-v2.html`, `preview-v3.html`, `preview-v4.html`
-
-Confirm with user before deleting, then do a single cleanup commit.
+**Done — deleted s91 (2026-11-25)** after re-checking that nothing in `src/`, `public/` or `functions/` links to them.
 
 ### 4. Cloudflare Pages 的真实配置是什么？
 No `wrangler.toml` in the repo — everything is in the Cloudflare dashboard. From code:
