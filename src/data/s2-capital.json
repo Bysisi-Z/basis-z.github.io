@@ -61,8 +61,8 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 4.596,
       "baseFx": 0.140615,
-      "lastPrice": 4.162,
-      "lastPriceDate": "2026-11-27",
+      "lastPrice": 4.183,
+      "lastPriceDate": "2026-11-30",
       "country": "CN",
       "group": "broad",
       "label": "CSI 300",
@@ -78,14 +78,14 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 94.52,
       "baseFx": 0.12861,
-      "lastPrice": 78.46,
-      "lastPriceDate": "2026-11-27",
+      "lastPrice": 79.04,
+      "lastPriceDate": "2026-11-30",
       "country": "HK",
       "group": "broad",
       "label": "HSCEI",
       "color": "#C7609B",
       "currency": "HKD",
-      "lastFx": 0.127609
+      "lastFx": 0.127756
     },
     {
       "ticker": "XLV",
@@ -126,8 +126,8 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 0.43,
       "baseFx": 0.140615,
-      "lastPrice": 0.388,
-      "lastPriceDate": "2026-11-27",
+      "lastPrice": 0.387,
+      "lastPriceDate": "2026-11-30",
       "country": "CN",
       "group": "sector",
       "label": "CSI 300 Health Care",
@@ -143,7 +143,7 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 17.2,
       "baseFx": 0.12861,
-      "lastPrice": 14.54,
+      "lastPrice": 14.57,
       "lastPriceDate": "2026-11-30",
       "country": "HK",
       "group": "sector",
@@ -5732,12 +5732,12 @@
       "cash": 84415923.04,
       "benchmarks": {
         "SPY": 732.92,
-        "510300.SS": 0.62455,
-        "2828.HK": 10.023736,
+        "510300.SS": 0.627701,
+        "2828.HK": 10.097834,
         "XLV": 183.3,
         "IBB": 220.49,
-        "512010.SS": 0.058223,
-        "3069.HK": 1.858096
+        "512010.SS": 0.058073,
+        "3069.HK": 1.861405
       }
     }
   ],
