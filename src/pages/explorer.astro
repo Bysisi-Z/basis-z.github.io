@@ -56,36 +56,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             </div>
             <figcaption class="pipa-caption">With the luthier (left) and my teacher (right) · Shanghai 2023</figcaption>
           </figure>
-          <div class="instrument-list">
-            <div class="instrument-item">
-              <img src="/images/instr-recorder.png" alt="Recorder illustration" class="instr-img">
-              <div class="instr-text">
-                <span class="instr-zh">竖笛</span>
-                <span class="instr-en">Recorder</span>
-              </div>
-            </div>
-            <div class="instrument-item">
-              <img src="/images/instr-clarinet.png" alt="Clarinet illustration" class="instr-img">
-              <div class="instr-text">
-                <span class="instr-zh">单簧管</span>
-                <span class="instr-en">Clarinet</span>
-              </div>
-            </div>
-            <div class="instrument-item">
-              <img src="/images/instr-hulusheng.png" alt="Hulusheng illustration" class="instr-img">
-              <div class="instr-text">
-                <span class="instr-zh">葫芦笙</span>
-                <span class="instr-en">Hulusheng</span>
-              </div>
-            </div>
-            <div class="instrument-item">
-              <img src="/images/instr-pipa.png" alt="Pipa illustration" class="instr-img">
-              <div class="instr-text">
-                <span class="instr-zh">琵琶</span>
-                <span class="instr-en">Pipa</span>
-              </div>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -322,59 +292,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     text-align: center;
   }
 
-  .instrument-list {
-    grid-column: 1 / -1;
-    display: flex;
-    gap: 0;
-    margin-top: 4px;
-    padding-top: 18px;
-    border-top: 1px solid var(--rule);
-  }
-  .instrument-item {
-    flex: 1;
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    padding-right: 16px;
-    border-right: 1px solid var(--rule);
-    margin-right: 16px;
-  }
-  .instr-text {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  .instrument-item:last-child { border-right: none; margin-right: 0; padding-right: 0; }
-  .instr-img {
-    height: 130px;
-    width: auto;
-    flex-shrink: 0;
-    opacity: 0.9;
-  }
-  .instr-zh {
-    font-family: 'Ma Shan Zheng', var(--serif);
-    font-size: 22px;
-    font-weight: 400;
-    color: var(--ink);
-    line-height: 1.2;
-  }
-  .instr-en {
-    font-family: var(--sans);
-    font-size: 12px;
-    font-weight: 400;
-    color: var(--ink);
-    letter-spacing: 0.02em;
-  }
-  .instr-note {
-    font-family: var(--sans);
-    font-size: 11px;
-    font-weight: 300;
-    color: var(--stone);
-    letter-spacing: 0.01em;
-    margin-top: 2px;
-  }
 
   /* ── Cats ── */
   .cats-wrap {
@@ -574,15 +491,6 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     }
 
 
-    .instrument-list { flex-wrap: wrap; gap: 16px 12px; }
-    .instrument-item {
-      flex: 1 1 calc(50% - 6px);
-      min-width: 0;
-      border-right: none;
-      margin-right: 0;
-      padding-right: 0;
-    }
-    .instr-img { height: 90px; }
   }
 
   /* ── Tablet: music text and photos stack (side by side the text column gets too narrow) ── */
