@@ -115,7 +115,7 @@ Protected routes also: `/explorer` (🔒), `/cv` (🔒).
 
 ## Session 91 summary (2026-11-25)
 - **Nature:** Engadin +2 (Val Roseg); Rigi +6; Caumasee −3; Matterhorn −8 (incl. old cover DSC08211 → new cover DSC08221, `coverPosition 50% 40%`; `/trails` marker thumbnail updated too).
-- **Nature lightbox (`GalleryLightbox.astro`):** phone swipe now drags the photo with the finger, slides it fully off-screen and the next one in from the other side; short drag snaps back; drag-down to close also follows the finger. **No fade** (user: movement alone is enough). Buttons/arrow keys use the same slide. Reduced-motion → old cross-fade.
+- **Nature lightbox (`GalleryLightbox.astro`):** carousel — 3 slots (prev | current | next) on one `.lb-track`, 32px gap; swipe drags the whole track so the neighbour photo is already beside the current one (no blank gap — user complaint), release > 50px slides it in, otherwise snaps back; slots rotate after the slide lands. Drag-down to close follows the finger. **No fade** anywhere (user). Buttons/arrow keys slide the same way; wraps last ↔ first. Reduced-motion → instant switch.
 - **Homepage:** hidden knitting button → `/yarn` (placeholder, noindex, out of Pagefind); 2-line tagline; content lifted off the bottom; tablet/phone fixes via container queries; night strip reworked (hidden lamp, lamp lights whole room, cats 80 % on the bottom edge, lamp 130 %, small cat yellow-green eyes). Details → `CONTEXT_HOMEPAGE.md`.
 - **Knitting section idea:** user decided on an easter-egg entry (not in nav/homepage modules). `/yarn` waits for the user's knitting photos + notes.
 - **Cleanup** done (see Pending → Low priority).

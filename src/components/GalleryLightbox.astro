@@ -7,10 +7,11 @@
 ---
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
-  <figure class="lb-fig">
-    <img class="lb-img" alt="" />
-    <span class="lb-sig" aria-hidden="true">Si</span>
-  </figure>
+  <div class="lb-track">
+    <div class="lb-slot"><figure class="lb-fig"><img class="lb-img" alt="" /><span class="lb-sig" aria-hidden="true">Si</span></figure></div>
+    <div class="lb-slot"><figure class="lb-fig"><img class="lb-img" alt="" /><span class="lb-sig" aria-hidden="true">Si</span></figure></div>
+    <div class="lb-slot"><figure class="lb-fig"><img class="lb-img" alt="" /><span class="lb-sig" aria-hidden="true">Si</span></figure></div>
+  </div>
   <div class="lb-bar">
     <p class="lb-cap"><span class="lb-album"></span><span class="lb-text"></span></p>
     <p class="lb-count"></p>
@@ -41,6 +42,14 @@
   }
   .lb[hidden] { display: none; }
   .lb.show { opacity: 1; }
+  .lb-track { position: absolute; inset: 0; will-change: transform; }
+  .lb-slot {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
   .lb-fig {
     position: relative;
     margin: 0;
@@ -59,7 +68,6 @@
     user-select: none;
     -webkit-user-drag: none;
   }
-  .lb-img.fading { opacity: 0; }
   .lb-sig {
     position: absolute;
     right: 14px;
@@ -114,7 +122,6 @@
 <script>
   type Slide = { id: string; src: string; srcset: string; w: number; h: number; caption: string; album: string };
   const lb = document.getElementById('lb')!;
-  const img = lb.querySelector<HTMLImageElement>('.lb-img')!;
   const albumEl = lb.querySelector<HTMLElement>('.lb-album')!;
   const textEl = lb.querySelector<HTMLElement>('.lb-text')!;
   const count = lb.querySelector<HTMLElement>('.lb-count')!;
@@ -127,80 +134,98 @@
     Array.from(document.querySelectorAll<HTMLElement>('.sq-item')).filter((el) => !el.hidden && el.offsetParent !== null);
   const slideOf = (el: HTMLElement): Slide => JSON.parse(el.dataset.slide || '{}');
 
-  function preload(i: number) {
-    const el = list[(i + list.length) % list.length];
-    if (!el) return;
-    const s = slideOf(el);
-    const im = new Image();
+  // Three slots side by side (prev | current | next). The track moves as one,
+  // so while swiping the next photo is already right beside the current one.
+  const track = lb.querySelector<HTMLElement>('.lb-track')!;
+  let slots = Array.from(lb.querySelectorAll<HTMLElement>('.lb-slot'));
+  const GAP = 32;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ease = 'cubic-bezier(.22,.61,.36,1)';
+  const wrap = (i: number) => (i + list.length) % list.length;
+  const step = () => innerWidth + GAP;
+
+  function fill(slot: HTMLElement, i: number) {
+    const im = slot.querySelector<HTMLImageElement>('.lb-img')!;
+    const s = slideOf(list[wrap(i)]);
+    if (im.dataset.id === s.id) return;
+    im.dataset.id = s.id;
     im.sizes = '100vw';
     im.srcset = s.srcset;
     im.src = s.src;
+    im.width = s.w;
+    im.height = s.h;
+    im.alt = s.caption || s.album;
   }
-  const fig = lb.querySelector<HTMLElement>('.lb-fig')!;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let token = 0;
-  const setFig = (x: number, y: number, o: number, t: string) => {
-    fig.style.transition = t;
-    fig.style.transform = x || y ? `translate3d(${x}px, ${y}px, 0)` : '';
-    fig.style.opacity = o === 1 ? '' : String(o);
+  function layout() {
+    slots.forEach((sl, k) => { sl.style.transform = `translateX(calc(${k - 1} * (100% + ${GAP}px)))`; });
+  }
+  const setTrack = (x: number, y: number, t: string) => {
+    track.style.transition = t;
+    track.style.transform = x || y ? `translate3d(${x}px, ${y}px, 0)` : '';
   };
-  function apply(s: Slide) {
-    img.sizes = '100vw';
-    img.srcset = s.srcset;
-    img.src = s.src;
-    img.width = s.w;
-    img.height = s.h;
-    img.alt = s.caption || s.album;
+  function caption() {
+    const s = slideOf(list[cur]);
     albumEl.textContent = s.album;
     textEl.textContent = s.caption;
     count.textContent = `${pad(cur + 1)} — ${pad(list.length)}`;
-  }
-  // dir: +1 = next (current photo leaves to the left, new one enters from the right)
-  function show(i: number, animate = true, dir = 0, fromX = 0) {
-    cur = (i + list.length) % list.length;
-    const s = slideOf(list[cur]);
-    const my = ++token;
     history.replaceState(null, '', '#' + s.id);
-    preload(cur + 1); preload(cur - 1);
-    if (!animate) { apply(s); setFig(0, 0, 1, 'none'); return; }
-    if (reduce || !dir) {
-      img.classList.add('fading');
-      setTimeout(() => { if (my !== token) return; apply(s); img.classList.remove('fading'); }, 180);
-      return;
-    }
-    const w = innerWidth;
-    const ease = 'cubic-bezier(.22,.61,.36,1)';
-    // leave: keep moving in the swipe direction
-    setFig(fromX, 0, 1, 'none');
-    void fig.offsetWidth;
-    setFig(-dir * w, 0, 1, `transform .24s ${ease}`);
-    setTimeout(() => {
-      if (my !== token) return;
-      apply(s);
-      setFig(dir * w, 0, 1, 'none');
-      const enter = () => {
-        if (my !== token) return;
-        void fig.offsetWidth;
-        setFig(0, 0, 1, `transform .34s ${ease}`);
-      };
-      // wait briefly for the new photo so it slides in already drawn
-      Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 260))]).then(enter);
-    }, 200);
   }
+  function render() {
+    fill(slots[1], cur); fill(slots[0], cur - 1); fill(slots[2], cur + 1);
+    layout(); setTrack(0, 0, 'none'); caption();
+  }
+
+  let pending = 0;            // direction of a slide in progress
+  let timer = 0;
+  function commit() {
+    if (!pending) return;
+    const dir = pending; pending = 0;
+    clearTimeout(timer);
+    cur = wrap(cur + dir);
+    slots = dir > 0 ? [slots[1], slots[2], slots[0]] : [slots[2], slots[0], slots[1]];
+    layout();
+    setTrack(0, 0, 'none');
+    fill(dir > 0 ? slots[2] : slots[0], cur + dir);
+  }
+  // dir: +1 = next (current leaves to the left, next enters from the right)
+  function go(dir: number, fromX = 0) {
+    commit();
+    if (list.length < 2) { setTrack(0, 0, `transform .3s ${ease}`); return; }
+    if (reduce) { pending = dir; commit(); caption(); return; }
+    pending = dir;
+    setTrack(fromX, 0, 'none');
+    void track.offsetWidth;
+    const dist = Math.abs(-dir * step() - fromX);
+    const dur = Math.max(0.18, Math.min(0.38, dist / step() * 0.38));
+    setTrack(-dir * step(), 0, `transform ${dur}s ${ease}`);
+    // caption changes right away; slot shuffle happens when the slide lands
+    const nxt = slideOf(list[wrap(cur + dir)]);
+    albumEl.textContent = nxt.album;
+    textEl.textContent = nxt.caption;
+    count.textContent = `${pad(wrap(cur + dir) + 1)} — ${pad(list.length)}`;
+    history.replaceState(null, '', '#' + nxt.id);
+    timer = window.setTimeout(commit, dur * 1000 + 30);
+  }
+  track.addEventListener('transitionend', (e) => { if (e.target === track && pending) commit(); });
+
   function open(el: HTMLElement) {
     list = visibleItems();
     lastFocus = el;
     lb.hidden = false;
     document.body.classList.add('lb-open');
-    show(Math.max(0, list.indexOf(el)), false);
+    pending = 0;
+    cur = Math.max(0, list.indexOf(el));
+    slots.forEach((sl) => { delete sl.querySelector<HTMLImageElement>('.lb-img')!.dataset.id; });
+    render();
     requestAnimationFrame(() => lb.classList.add('show'));
     lb.querySelector<HTMLButtonElement>('.lb-close')!.focus();
   }
   function close() {
+    commit();
     lb.classList.remove('show');
     document.body.classList.remove('lb-open');
     history.replaceState(null, '', location.pathname + location.search);
-    setTimeout(() => { lb.hidden = true; setFig(0, 0, 1, 'none'); }, 450);
+    setTimeout(() => { lb.hidden = true; setTrack(0, 0, 'none'); }, 450);
     lastFocus?.focus();
   }
 
@@ -209,41 +234,42 @@
     if (el) open(el);
   });
   lb.querySelector('.lb-close')!.addEventListener('click', close);
-  lb.querySelector('.lb-prev')!.addEventListener('click', () => show(cur - 1, true, -1));
-  lb.querySelector('.lb-next')!.addEventListener('click', () => show(cur + 1, true, 1));
-  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  lb.querySelector('.lb-prev')!.addEventListener('click', () => go(-1));
+  lb.querySelector('.lb-next')!.addEventListener('click', () => go(1));
+  lb.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t === lb || t === track || t.classList.contains('lb-slot')) close();
+  });
   document.addEventListener('keydown', (e) => {
     if (lb.hidden) return;
     if (e.key === 'Escape') close();
-    else if (e.key === 'ArrowRight') show(cur + 1, true, 1);
-    else if (e.key === 'ArrowLeft') show(cur - 1, true, -1);
+    else if (e.key === 'ArrowRight') go(1);
+    else if (e.key === 'ArrowLeft') go(-1);
   });
-  // touch: the photo follows the finger, then slides out / snaps back
+  // touch: the whole strip follows the finger
   let sx = 0, sy = 0, axis: '' | 'x' | 'y' = '', tracking = false;
   lb.addEventListener('touchstart', (e) => {
     if (e.touches.length !== 1 || (e.target as HTMLElement).closest('.lb-btn')) { tracking = false; return; }
+    commit();
     sx = e.touches[0].clientX; sy = e.touches[0].clientY; axis = ''; tracking = true;
   }, { passive: true });
   lb.addEventListener('touchmove', (e) => {
     if (!tracking || reduce) return;
     const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
     if (!axis && Math.hypot(dx, dy) > 8) axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
-    if (axis === 'x') setFig(dx, 0, 1, 'none');
-    else if (axis === 'y' && dy > 0) setFig(0, dy, 1, 'none');
+    if (axis === 'x') setTrack(list.length < 2 ? dx * 0.3 : dx, 0, 'none');
+    else if (axis === 'y' && dy > 0) setTrack(0, dy, 'none');
   }, { passive: true });
   lb.addEventListener('touchend', (e) => {
     if (!tracking) return;
     tracking = false;
     const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    const snap = 'transform .3s cubic-bezier(.22,.61,.36,1)';
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
-      const dir = dx < 0 ? 1 : -1;
-      show(cur + dir, true, dir, reduce ? 0 : dx);
-    } else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) close();
-    else if (axis) setFig(0, 0, 1, snap);
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(dx < 0 ? 1 : -1, reduce ? 0 : dx);
+    else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) close();
+    else if (axis) setTrack(0, 0, `transform .3s ${ease}`);
   }, { passive: true });
-  lb.addEventListener('touchcancel', () => { if (tracking) { tracking = false; setFig(0, 0, 1, 'transform .3s ease'); } }, { passive: true });
-  img.addEventListener('contextmenu', (e) => e.preventDefault());
+  lb.addEventListener('touchcancel', () => { if (tracking) { tracking = false; setTrack(0, 0, `transform .3s ${ease}`); } }, { passive: true });
+  track.addEventListener('contextmenu', (e) => { if ((e.target as HTMLElement).tagName === 'IMG') e.preventDefault(); });
 
   // deep link: /photography#oeschinensee-07 opens that photo
   const fromHash = () => {
