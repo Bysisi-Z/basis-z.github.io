@@ -517,7 +517,7 @@
       "title": "Matterhorn · Fluhalp",
       "place": "Zermatt, Switzerland",
       "intro": "",
-      "cover": "DSC08211.JPG",
+      "cover": "DSC08221.JPG",
       "guide": "",
       "photos": [
         {
@@ -557,10 +557,6 @@
           "caption": ""
         },
         {
-          "file": "DSC08211.JPG",
-          "caption": ""
-        },
-        {
           "file": "DSC08217.JPG",
           "caption": ""
         },
@@ -597,7 +593,7 @@
           "caption": ""
         }
       ],
-      "coverPosition": "30% 50%"
+      "coverPosition": "50% 40%"
     },
     {
       "slug": "caumasee",
