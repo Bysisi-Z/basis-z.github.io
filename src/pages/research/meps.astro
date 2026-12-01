@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="US MEPS Survey — 2023" description="Interactive explorer for the 2023 Medical Expenditure Panel Survey, Full-Year Consolidated File">
+<BaseLayout title="US MEPS Survey" description="Interactive explorer for the Medical Expenditure Panel Survey Full-Year Consolidated Files — 2024 and 2023">
 
   <div id="mobile-gate" class="mobile-gate" role="dialog" aria-modal="true" aria-label="Screen size notice">
     <div class="mobile-gate-inner">
@@ -25,17 +25,21 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <div class="meps-header">
       <a class="back-crumb" href="/research/meps-overview">← MEPS Survey Overview</a>
       <div class="meps-title-row">
-        <h1 class="meps-title">US MEPS Survey — <em>2023</em></h1>
-        <span class="meps-badge">HC-251</span>
+        <h1 class="meps-title">US MEPS Survey — <em id="cyc-year">2024</em></h1>
+        <span class="meps-badge" id="cyc-badge">HC-256</span>
+      </div>
+      <div class="cycle-picker" id="cycle-picker">
+        <button class="cycle-btn active" data-cycle="2024">2024 <span class="cycle-n">n=18,867</span></button>
+        <button class="cycle-btn" data-cycle="2023">2023 <span class="cycle-n">n=18,640</span></button>
       </div>
       <p class="meps-desc">
-        The Medical Expenditure Panel Survey (MEPS), conducted by AHRQ since 1996, collects nationally representative data on healthcare use, costs, and insurance coverage in the US. This explorer covers the 2023 Full-Year Consolidated file — <strong>18,640</strong> inscope respondents, <strong>1,368</strong> variables across 25 topic sections.
+        The Medical Expenditure Panel Survey (MEPS), conducted by AHRQ since 1996, collects nationally representative data on healthcare use, costs, and insurance coverage in the US. <span id="cyc-desc">This explorer covers the 2024 Full-Year Consolidated file — <strong>18,867</strong> inscope respondents, <strong>1,607</strong> variables across 27 topic sections, including three supplements new in 2024 (cancer survivorship, preventive care &amp; lifestyle, health experience &amp; caregiving).</span>
       </p>
       <div class="cohort-note">
         <strong>New to the Panel/Round notation?</strong> Variable suffixes like <code>31</code>/<code>42</code>/<code>53</code>
-        (e.g. <code>REFPRS31</code>) mean "Round 3 of Panel 27 = Round 1 of Panel 28" — MEPS runs two overlapping
+        (e.g. <code>REFPRS31</code>) mean "Round 3 of Panel <span id="cyc-p1">28</span> = Round 1 of Panel <span id="cyc-p2">29</span>" — MEPS runs two overlapping
         annual cohorts at once, so any calendar year's data is stitched from two concurrent panels' rounds. Plain
-        <code>23</code> means "status as of 12/31/2023."
+        <code id="cyc-yy">24</code> means "status as of 12/31/<span id="cyc-yyyy">2024</span>."
         <a href="/research/meps-overview">Full explanation, with timeline →</a>
       </div>
       <a href="/meps-reports.html" class="meps-reports-btn">See all individual reports →</a>
@@ -87,7 +91,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </div>
 
     <p class="source-note">
-      Source: AHRQ, <em>2023 Medical Expenditure Panel Survey</em>, Full-Year Consolidated Public Use File (HC-251).
+      Source: AHRQ, <em id="cyc-source">2024 Medical Expenditure Panel Survey</em>, Full-Year Consolidated Public Use File (<span id="cyc-hc">HC-256</span>).
       Percentages are unweighted counts among respondents in each variable's universe (excluding inapplicable).
     </p>
   </div>
@@ -160,6 +164,38 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   color: var(--rose); border: 1px solid rgba(193,125,157,0.4);
   border-radius: 3px; padding: 2px 8px;
 }
+/* ── Cycle picker (same look as the NSFG explorer) ─────────────────────────── */
+.cycle-picker { display: flex; gap: 6px; margin: 4px 0 14px; }
+.cycle-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--sans); font-size: 12px; font-weight: 400; letter-spacing: 0.04em;
+  color: var(--stone); background: transparent;
+  border: 1px solid var(--rule); border-radius: 20px; padding: 5px 14px; cursor: pointer;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.cycle-btn:hover { border-color: rgba(193,125,157,0.4); color: var(--ink); }
+.cycle-btn.active { background: var(--rose); color: #fff; border-color: var(--rose); }
+.cycle-btn.active .cycle-n { opacity: 0.8; }
+.cycle-n { font-size: 10px; font-weight: 300; letter-spacing: 0.02em; opacity: 0.7; }
+.cycle-notice {
+  margin: 28px; padding: 22px 24px; border: 1px dashed rgba(193,125,157,0.5); border-radius: 8px;
+  font-family: var(--sans); font-size: 14px; font-weight: 300; line-height: 1.7; color: var(--ink);
+  background: rgba(193,125,157,0.05);
+}
+.cycle-notice strong { font-weight: 500; }
+.cycle-notice .cycle-tag {
+  display: inline-block; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--rose); border: 1px solid rgba(193,125,157,0.4); border-radius: 3px; padding: 1px 7px; margin-bottom: 10px;
+}
+.cycle-notice button {
+  margin-top: 12px; font-family: var(--sans); font-size: 12px; letter-spacing: 0.04em;
+  background: var(--rose); color: #fff; border: 0; border-radius: 20px; padding: 6px 16px; cursor: pointer;
+}
+.var-item-new {
+  font-family: var(--sans); font-size: 9px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--rose); border: 1px solid rgba(193,125,157,0.4); border-radius: 3px; padding: 0 5px;
+}
+
 .meps-desc {
   font-family: var(--sans); font-size: clamp(13px,1.2vw,14.5px); font-weight: 300;
   color: var(--stone); line-height: 1.75; max-width: 760px; margin: 0;
@@ -521,29 +557,49 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 const BAR_COLOR   = '#c17d9d';
 const INAPP_COLOR = '#E2DEDB';
 
-const REPORT_HREF = '/research/meps-expenditure';
-const REPORT_VARS = new Set([
-  'TOTEXP23','TOTSLF23','TOTPRV23','TOTMCR23',
-  'TOTMCD23','TOTVA23','TOTTRI23','TOTOSR23',
-]);
-const DEEPDIVE_MAP = {
-  TOTEXP23: { text: 'Total healthcare expenditure across all service types and payers. View full distribution — Q1, median, Q3, mean — among users with any spending.', href: REPORT_HREF },
-  TOTSLF23: { text: 'Out-of-pocket spending paid by the person or their family. See how self-pay burden is distributed across users.', href: REPORT_HREF },
-  TOTPRV23: { text: 'Amount covered by private health insurance. Compare coverage patterns across all payer types.', href: REPORT_HREF },
-  TOTMCR23: { text: 'Medicare payments — primarily for adults 65+ and qualifying disabled individuals. Only 26.4% of respondents had any Medicare expenditure.', href: REPORT_HREF },
-  TOTMCD23: { text: 'Medicaid payments — income-based public coverage. 23.4% of respondents had any Medicaid expenditure in 2023.', href: REPORT_HREF },
-  TOTVA23:  { text: 'VA / CHAMPVA expenditure — covers veterans and qualifying dependents. Only 2.7% of respondents used this channel.', href: REPORT_HREF },
-  TOTTRI23: { text: 'TRICARE expenditure — military health coverage. Only 2.6% of respondents had any TRICARE spending in 2023.', href: REPORT_HREF },
-  TOTOSR23: { text: 'Other sources including workers compensation, state/local programs, and unclassified payers.', href: REPORT_HREF },
+// ── Cycles (s91): 2024 is the default; 2023 keeps its original files (meps_*) ──
+const CYCLES = {
+  '2024': { prefix: '/data/meps2024_', yy: '24', hc: 'HC-256', n: 18867,
+            pct: { MCR: 28.4, MCD: 22.5, VA: 3.0, TRI: 2.8 },
+            desc: 'This explorer covers the 2024 Full-Year Consolidated file — <strong>18,867</strong> inscope respondents, <strong>1,607</strong> variables across 27 topic sections, including three supplements new in 2024 (cancer survivorship, preventive care &amp; lifestyle, health experience &amp; caregiving).' },
+  '2023': { prefix: '/data/meps_', yy: '23', hc: 'HC-251', n: 18640,
+            pct: { MCR: 26.4, MCD: 23.4, VA: 2.7, TRI: 2.6 },
+            desc: 'This explorer covers the 2023 Full-Year Consolidated file — <strong>18,640</strong> inscope respondents, <strong>1,368</strong> variables across 25 topic sections.' },
 };
+let currentCycle = new URLSearchParams(location.search).get('year') === '2023' ? '2023' : '2024';
+const OTHER_CYCLE = c => (c === '2024' ? '2023' : '2024');
+// Same variable in another year: AHRQ swaps the 2-digit year inside names (AGE23X ↔ AGE24X, TOTEXP23 ↔ TOTEXP24, PERWT23F ↔ PERWT24F, INSJA23X ↔ INSJA24X)
+function nameInCycle(name, fromC, toC) {
+  const a = CYCLES[fromC].yy, b = CYCLES[toC].yy;
+  return name.replace(new RegExp('(?<=[A-Z])' + a + '(?=(X|F|C)?(_|$))'), b);
+}
+
+let REPORT_VARS = new Set(), DEEPDIVE_MAP = {};
+function buildReportMaps() {
+  const c = CYCLES[currentCycle], yy = c.yy, yyyy = currentCycle;
+  const href = '/research/meps-expenditure' + (currentCycle === '2023' ? '?year=2023' : '');
+  DEEPDIVE_MAP = {
+    ['TOTEXP'+yy]: { text: 'Total healthcare expenditure across all service types and payers. View full distribution — Q1, median, Q3, mean — among users with any spending.', href },
+    ['TOTSLF'+yy]: { text: 'Out-of-pocket spending paid by the person or their family. See how self-pay burden is distributed across users.', href },
+    ['TOTPRV'+yy]: { text: 'Amount covered by private health insurance. Compare coverage patterns across all payer types.', href },
+    ['TOTMCR'+yy]: { text: `Medicare payments — primarily for adults 65+ and qualifying disabled individuals. Only ${c.pct.MCR}% of respondents had any Medicare expenditure.`, href },
+    ['TOTMCD'+yy]: { text: `Medicaid payments — income-based public coverage. ${c.pct.MCD}% of respondents had any Medicaid expenditure in ${yyyy}.`, href },
+    ['TOTVA'+yy]:  { text: `VA / CHAMPVA expenditure — covers veterans and qualifying dependents. Only ${c.pct.VA}% of respondents used this channel.`, href },
+    ['TOTTRI'+yy]: { text: `TRICARE expenditure — military health coverage. Only ${c.pct.TRI}% of respondents had any TRICARE spending in ${yyyy}.`, href },
+    ['TOTOSR'+yy]: { text: 'Other sources including workers compensation, state/local programs, and unclassified payers.', href },
+  };
+  REPORT_VARS = new Set(Object.keys(DEEPDIVE_MAP));
+}
+buildReportMaps();
 
 const AGE_KEYS    = ['0-17','18-34','35-49','50-64','65-74','75plus'];
 const INCOME_KEYS = ['poor','low','middle','high'];
 
 // ── State ─────────────────────────────────────────────────────────────────────
 let META         = null;
-let groupCache   = {};
-let splitCache   = {};
+const CACHE      = { '2024': { meta: null, groups: {}, splits: {} }, '2023': { meta: null, groups: {}, splits: {} } };
+let groupCache   = CACHE[currentCycle].groups;
+let splitCache   = CACHE[currentCycle].splits;
 let currentGroup = null;
 let currentVar   = null;
 let filteredVars = [];
@@ -590,7 +646,7 @@ async function fetchJSON(url) {
 async function fetchSplitData(groupKey) {
   if (splitCache[groupKey]) return splitCache[groupKey];
   try {
-    splitCache[groupKey] = await fetchJSON(`/data/meps_${groupKey}_split.json`);
+    splitCache[groupKey] = await fetchJSON(`${CYCLES[currentCycle].prefix}${groupKey}_split.json`);
   } catch(e) {
     splitCache[groupKey] = {};
   }
@@ -598,25 +654,123 @@ async function fetchSplitData(groupKey) {
 }
 
 // ── Boot ──────────────────────────────────────────────────────────────────────
+async function loadMeta(c) {
+  if (!CACHE[c].meta) CACHE[c].meta = await fetchJSON(`${CYCLES[c].prefix}meta.json`);
+  return CACHE[c].meta;
+}
 try {
-  META = await fetchJSON('/data/meps_meta.json');
+  META = await loadMeta(currentCycle);
 } catch(e) {
   selectEl.innerHTML = '<option>Error loading data</option>';
   return;
 }
 
+applyCycleText();
 buildGroupSelect();
 selectEl.addEventListener('change', () => selectGroup(selectEl.value));
+document.querySelectorAll('#cycle-picker .cycle-btn').forEach(btn =>
+  btn.addEventListener('click', () => switchCycle(btn.dataset.cycle)));
 await selectGroup(META.groups[0].key);
 
+// ── Cycle switching ───────────────────────────────────────────────────────────
+function applyCycleText() {
+  const c = CYCLES[currentCycle];
+  document.querySelectorAll('#cycle-picker .cycle-btn').forEach(b => b.classList.toggle('active', b.dataset.cycle === currentCycle));
+  document.getElementById('cyc-year').textContent = currentCycle;
+  document.getElementById('cyc-badge').textContent = c.hc;
+  document.getElementById('cyc-desc').innerHTML = c.desc;
+  document.getElementById('cyc-yy').textContent = c.yy;
+  document.getElementById('cyc-yyyy').textContent = currentCycle;
+  document.getElementById('cyc-p1').textContent = currentCycle === '2024' ? '28' : '27';
+  document.getElementById('cyc-p2').textContent = currentCycle === '2024' ? '29' : '28';
+  document.getElementById('cyc-source').textContent = `${currentCycle} Medical Expenditure Panel Survey`;
+  document.getElementById('cyc-hc').textContent = c.hc;
+  document.title = `US MEPS Survey — ${currentCycle} | Sisi`;
+}
+
+async function switchCycle(c) {
+  if (c === currentCycle) return;
+  const fromC = currentCycle;
+  const prevGroup = currentGroup;
+  const prevVar = currentVar?.name || null;
+  currentCycle = c;
+  groupCache = CACHE[c].groups;
+  splitCache = CACHE[c].splits;
+  buildReportMaps();
+  const url = new URL(location.href);
+  if (c === '2023') url.searchParams.set('year', '2023'); else url.searchParams.delete('year');
+  history.replaceState(null, '', url);
+  loadingEl.hidden = false;
+  try { META = await loadMeta(c); } catch(e) { loadingEl.hidden = true; return; }
+  loadingEl.hidden = true;
+  applyCycleText();
+  selectEl.innerHTML = '';
+  await buildGroupSelect();
+  currentGroup = null;
+  const target = prevGroup || META.groups[0].key;
+  await selectGroup(target);
+  if (prevVar && META.groups.some(g => g.key === target)) {
+    const mapped = nameInCycle(prevVar, fromC, c);
+    const inMeta = META.variables.find(v => v.name === mapped);
+    if (inMeta) await selectVarGlobal(inMeta.group, mapped);
+    else showVarMissing(prevVar, fromC, c);
+  }
+}
+
+// A whole section that exists only in the other year (e.g. 2024's new supplements, viewed in 2023)
+function otherOnlyGroups() {
+  const o = CACHE[OTHER_CYCLE(currentCycle)].meta;
+  if (!o) return [];
+  return o.groups.filter(g => !META.groups.some(x => x.key === g.key));
+}
+function showGroupMissing(g) {
+  const other = OTHER_CYCLE(currentCycle);
+  const isNew = other > currentCycle;
+  varCountEl.textContent = '0 variables';
+  varListEl.innerHTML = '';
+  detailEmpty.hidden = true;
+  detailContent.hidden = false;
+  detailContent.innerHTML = `<div class="cycle-notice">
+      <span class="cycle-tag">${isNew ? 'New in ' + other : other + ' only'}</span><br>
+      <strong>${escHtml(g.label)}</strong> ${isNew
+        ? `is a supplement introduced in the ${other} MEPS file (${g.n_vars} variables). It was not collected in ${currentCycle}.`
+        : `was part of the ${other} MEPS file but is not in ${currentCycle}.`}<br>
+      <button type="button" data-go="${other}">View in ${other} →</button>
+    </div>`;
+  detailContent.querySelector('[data-go]').addEventListener('click', e => switchCycle(e.currentTarget.dataset.go));
+}
+function showVarMissing(name, fromC, toC) {
+  const isNew = fromC > toC;
+  detailEmpty.hidden = true;
+  detailContent.hidden = false;
+  detailContent.innerHTML = `<div class="cycle-notice">
+      <span class="cycle-tag">${isNew ? 'New in ' + fromC : fromC + ' only'}</span><br>
+      <strong>${escHtml(name)}</strong> ${isNew
+        ? `is a new variable in the ${fromC} MEPS file — it was not collected in ${toC}.`
+        : `was in the ${fromC} MEPS file but is not in ${toC} (AHRQ dropped or renamed it).`}<br>
+      <button type="button" data-go="${fromC}">Back to ${fromC} →</button>
+    </div>`;
+  detailContent.querySelector('[data-go]').addEventListener('click', e => switchCycle(e.currentTarget.dataset.go));
+}
+
 // ── Group dropdown ────────────────────────────────────────────────────────────
-function buildGroupSelect() {
+async function buildGroupSelect() {
   META.groups.forEach(g => {
     const opt = document.createElement('option');
     opt.value       = g.key;
     opt.textContent = `${g.label} (${g.n_vars})`;
     selectEl.appendChild(opt);
   });
+  // In the older year, still list the newer year's new sections — selecting one explains it's new
+  if (currentCycle === '2023') {
+    try { await loadMeta('2024'); } catch(e) {}
+    otherOnlyGroups().forEach(g => {
+      const opt = document.createElement('option');
+      opt.value       = g.key;
+      opt.textContent = `${g.label} — new in 2024`;
+      selectEl.appendChild(opt);
+    });
+  }
 }
 
 function setActiveGroup(key) {
@@ -625,6 +779,12 @@ function setActiveGroup(key) {
 
 // ── Group selection ────────────────────────────────────────────────────────────
 async function selectGroup(key) {
+  if (!META.groups.some(g => g.key === key)) {
+    const g = otherOnlyGroups().find(x => x.key === key);
+    currentGroup = key; setActiveGroup(key); currentVar = null; searchEl.value = '';
+    if (g) showGroupMissing(g); else await selectGroup(META.groups[0].key);
+    return;
+  }
   if (currentGroup === key && groupCache[key]) {
     renderVarList(groupCache[key]);
     return;
@@ -638,7 +798,7 @@ async function selectGroup(key) {
   if (!groupCache[key]) {
     loadingEl.hidden = false;
     try {
-      groupCache[key] = await fetchJSON(`/data/meps_${key}.json`);
+      groupCache[key] = await fetchJSON(`${CYCLES[currentCycle].prefix}${key}.json`);
     } catch(e) {
       varCountEl.textContent = 'Load error';
       loadingEl.hidden = true;
@@ -714,7 +874,7 @@ async function selectVarGlobal(groupKey, varName) {
   if (!groupCache[groupKey]) {
     loadingEl.hidden = false;
     try {
-      groupCache[groupKey] = await fetchJSON(`/data/meps_${groupKey}.json`);
+      groupCache[groupKey] = await fetchJSON(`${CYCLES[currentCycle].prefix}${groupKey}.json`);
     } catch(e) { loadingEl.hidden = true; return; }
     loadingEl.hidden = true;
   }

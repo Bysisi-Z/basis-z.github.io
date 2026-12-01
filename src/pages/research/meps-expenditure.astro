@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="MEPS 2023 — Healthcare Expenditure by Payer" description="Healthcare expenditure distribution by payer — MEPS 2023">
+<BaseLayout title="MEPS — Healthcare Expenditure by Payer" description="Healthcare expenditure distribution by payer — MEPS 2024 and 2023">
 
   <div class="exp-wrap">
 
@@ -10,10 +10,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <a class="back-crumb" href="/research/meps">← US MEPS Survey</a>
       <div class="exp-title-row">
         <h1 class="exp-title">Healthcare Expenditure — <em>by Payer</em></h1>
-        <span class="exp-badge">2023</span>
+        <span class="exp-badge" id="cyc-badge">2024</span>
+      </div>
+      <div class="cycle-picker" id="cycle-picker">
+        <button class="cycle-btn active" data-cycle="2024">2024 <span class="cycle-n">n=18,867</span></button>
+        <button class="cycle-btn" data-cycle="2023">2023 <span class="cycle-n">n=18,640</span></button>
       </div>
       <p class="exp-desc">
-        Annual per-person expenditure across <strong>18,640</strong> inscope respondents.
+        Annual per-person expenditure across <strong id="cyc-n">18,867</strong> inscope respondents.
         Click a payer to see the full spending distribution among those with any expenditure.
       </p>
     </div>
@@ -103,7 +107,51 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </div>
 
     <!-- Findings -->
-    <div class="findings">
+    <div class="findings" data-cycle="2024">
+      <h2 class="findings-title">What the data shows</h2>
+
+      <div class="finding">
+        <div class="finding-num">01</div>
+        <div class="finding-body">
+          <h3 class="finding-head">Private insurance is the single largest payer — but covers fewer than six in ten people</h3>
+          <p>Private insurance paid <strong>37.0%</strong> of all healthcare dollars in 2024, more than any other payer. Yet 43.7% of respondents had zero private insurance expenditure for the year, meaning nearly half of Americans relied entirely on government programs or paid out of pocket. Among those with private coverage, the average annual insurance payment was <strong>$6,030</strong>. The dominance of employer-sponsored plans — where employers typically cover 70–80% of premiums — explains much of this concentration.</p>
+        </div>
+      </div>
+
+      <div class="finding">
+        <div class="finding-num">02</div>
+        <div class="finding-body">
+          <h3 class="finding-head">Medicare: 28% of people, but they account for 56% of their own total healthcare spending</h3>
+          <p>Only 28.4% of respondents had any Medicare expenditure — primarily adults 65 and older. But within that group, Medicare payments accounted for <strong>56.3%</strong> of their total healthcare expenditure. The average Medicare payment per user was <strong>$10,297</strong>, and one in four Medicare users exceeded $10,000 in a single year. As the Baby Boom generation continues aging into Medicare eligibility, this financial concentration is not an anomaly — it is the expected arithmetic of an aging population.</p>
+        </div>
+      </div>
+
+      <div class="finding">
+        <div class="finding-num">03</div>
+        <div class="finding-body">
+          <h3 class="finding-head">Out-of-pocket costs are manageable for most — and catastrophic for a few</h3>
+          <p>73% of respondents paid something out of pocket, with a median of just <strong>$503</strong> for the year. For most people, the burden is real but not ruinous. The tail, however, is severe: 4.8% paid more than $5,000 out of pocket, 1.4% exceeded $10,000, and one person reached $317,942. Among all respondents with any healthcare expenditure, the median out-of-pocket share was 11.6% of their total cost — but the 95th percentile was 90.3%. And 569 people (3.0%) paid <em>100%</em> of their costs themselves, with no insurance covering anything.</p>
+        </div>
+      </div>
+
+      <div class="finding">
+        <div class="finding-num">04</div>
+        <div class="finding-body">
+          <h3 class="finding-head">VA users are few, but their per-person spending exceeds private insurance users</h3>
+          <p>Only 568 respondents (3.0%) had any VA or CHAMPVA expenditure. Among them, the average annual payment was <strong>$8,555</strong> — higher than the $6,030 average among private insurance users. Veterans who access VA care tend to have more complex, chronic, or service-related health conditions, driving significantly higher per-person utilization. The small user base does not reflect a small need.</p>
+        </div>
+      </div>
+
+      <div class="finding">
+        <div class="finding-num">05</div>
+        <div class="finding-body">
+          <h3 class="finding-head">Medicaid's mean and median tell two different stories</h3>
+          <p>Among Medicaid users, the average annual payment was $5,118 — but the median was only <strong>$715</strong>. The gap is wide. Most Medicaid beneficiaries use relatively modest amounts of care; a smaller group with complex chronic conditions pulls the mean upward sharply. This split is visible in the distribution curve: the curve rises slowly through most of its range, then climbs steeply in the final quartile. One additional signal: Medicaid users paid an average of just $630 out of pocket, compared to $1,697 for private insurance users — lower-income populations face less absolute cost-sharing, even if relative burdens remain significant.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="findings" data-cycle="2023" hidden>
       <h2 class="findings-title">What the data shows</h2>
 
       <div class="finding">
@@ -148,7 +196,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </div>
 
     <p class="source-note">
-      Source: AHRQ, <em>2023 Medical Expenditure Panel Survey</em>, Full-Year Consolidated File (HC-251).
+      Source: AHRQ, <em id="cyc-source">2024 Medical Expenditure Panel Survey</em>, Full-Year Consolidated File (<span id="cyc-hc">HC-256</span>).
       All statistics are unweighted. Distribution shows only respondents with expenditure &gt; $0, sorted from smallest to largest.
       Y-axis clipped at P95; true maximum annotated.
     </p>
@@ -310,6 +358,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 }
 .finding-body p strong { font-weight: 500; color: var(--ink); }
 .finding-body p em { font-style: italic; }
+.cycle-picker { display: flex; gap: 6px; margin: 4px 0 14px; }
+.cycle-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--sans); font-size: 12px; font-weight: 400; letter-spacing: 0.04em;
+  color: var(--stone); background: transparent;
+  border: 1px solid var(--rule); border-radius: 20px; padding: 5px 14px; cursor: pointer;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.cycle-btn:hover { border-color: rgba(193,125,157,0.4); color: var(--ink); }
+.cycle-btn.active { background: var(--rose); color: #fff; border-color: var(--rose); }
+.cycle-btn.active .cycle-n { opacity: 0.8; }
+.cycle-n { font-size: 10px; font-weight: 300; letter-spacing: 0.02em; opacity: 0.7; }
+.findings[hidden] { display: none; }
 .source-note {
   font-family: var(--sans); font-size: 11px; font-weight: 300;
   line-height: 1.7; color: var(--stone); margin-top: 20px;
@@ -320,8 +381,40 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 <script>
 (async () => {
 
-const data   = await fetch('/data/meps_exp_overview.json').then(r => r.json());
-const payers  = data.payers;
+// ── Cycles (s91): 2024 default; 2023 keeps the original meps_exp_overview.json ──
+const CYCLES = {
+  '2024': { file: '/data/meps2024_exp_overview.json', hc: 'HC-256' },
+  '2023': { file: '/data/meps_exp_overview.json',     hc: 'HC-251' },
+};
+const DATA = {};
+let currentCycle = new URLSearchParams(location.search).get('year') === '2023' ? '2023' : '2024';
+async function loadCycle(c) {
+  if (!DATA[c]) DATA[c] = await fetch(CYCLES[c].file).then(r => r.json());
+  return DATA[c];
+}
+let data   = await loadCycle(currentCycle);
+let payers = data.payers;
+function applyCycleText() {
+  document.querySelectorAll('#cycle-picker .cycle-btn').forEach(b => b.classList.toggle('active', b.dataset.cycle === currentCycle));
+  document.getElementById('cyc-badge').textContent = currentCycle;
+  document.getElementById('cyc-n').textContent = data.n_total.toLocaleString();
+  document.getElementById('cyc-source').textContent = `${currentCycle} Medical Expenditure Panel Survey`;
+  document.getElementById('cyc-hc').textContent = CYCLES[currentCycle].hc;
+  document.querySelectorAll('.findings[data-cycle]').forEach(f => { f.hidden = f.dataset.cycle !== currentCycle; });
+  document.title = `MEPS ${currentCycle} — Healthcare Expenditure by Payer | Sisi`;
+}
+document.querySelectorAll('#cycle-picker .cycle-btn').forEach(btn => btn.addEventListener('click', async () => {
+  const c = btn.dataset.cycle;
+  if (c === currentCycle) return;
+  currentCycle = c;
+  data = await loadCycle(c); payers = data.payers;
+  const url = new URL(location.href);
+  if (c === '2023') url.searchParams.set('year', '2023'); else url.searchParams.delete('year');
+  history.replaceState(null, '', url);
+  applyCycleText();
+  drawAll();
+}));
+applyCycleText();
 let selected  = 0; // default: Total
 let activeDim = 'none'; // 'none' | 'age' | 'income'
 

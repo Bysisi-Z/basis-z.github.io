@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 ---
 
-<BaseLayout title="MEPS 2023 — Drug Payer & Channel Explorer" description="Search any drug in the MEPS 2023 prescribed medicines file and see its payer mix and pharmacy channel split">
+<BaseLayout title="MEPS — Drug Payer & Channel Explorer" description="Search any drug in the MEPS prescribed medicines file (2024 and 2023) and see its payer mix and pharmacy channel split">
 
   <div class="dx-wrap">
 
@@ -10,25 +10,30 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <a class="back-crumb" href="/research/meps">← US MEPS Survey</a>
       <div class="dx-title-row">
         <h1 class="dx-title">Drug Payer & Channel <em>Explorer</em></h1>
-        <span class="dx-badge">2023</span>
+        <span class="dx-badge" id="cyc-badge">2024</span>
       </div>
+      <div class="cycle-picker" id="cycle-picker">
+        <button class="cycle-btn active" data-cycle="2024">2024 <span class="cycle-n">554 drugs</span></button>
+        <button class="cycle-btn" data-cycle="2023">2023 <span class="cycle-n">532 drugs</span></button>
+      </div>
+      <div class="cycle-notice" id="cycle-notice" hidden></div>
       <p class="dx-desc">
-        Search and select one or more drugs from the <strong>532</strong> unique medicines in the MEPS 2023
-        prescribed medicines file after excluding missing drug names (<strong>187,060</strong> fills,
-        <strong>11,836</strong> patients). Selected drugs are combined into one view — who paid, and where the
+        Search and select one or more drugs from the <strong data-cy="nDrugs">554</strong> unique medicines in the MEPS <span data-cy="year">2024</span>
+        prescribed medicines file after excluding missing drug names (<strong data-cy="nFills">197,287</strong> fills,
+        <strong data-cy="nPatients">12,102</strong> patients). Selected drugs are combined into one view — who paid, and where the
         prescription was filled.
       </p>
       <p class="dx-note-inline">
         <strong>Coverage, in AHRQ's own words:</strong> "Each record represents one household-reported fill or
-        refill of a prescribed medicine that was obtained during calendar year 2023 <em>at any retail pharmacy,
-        including mail-order or on-line</em>." And on what's out of scope: "The HC does not collect information on
+        refill of a prescribed medicine that was obtained during calendar year <span data-cy="year">2024</span> <em>at any retail pharmacy,
+        including <span data-cy="mailOrder">mail order or online</span></em>." And on what's out of scope: "The HC does not collect information on
         drugs administered in healthcare settings" — respondents report drugs prescribed during a doctor's-office,
         clinic, ER, or inpatient visit only if the drug was <em>subsequently filled</em>, not drugs given during
         the visit itself. That's why IV-infused oncology biologics (Herceptin/trastuzumab, Keytruda/pembrolizumab,
         Perjeta/pertuzumab, Avastin/bevacizumab, Opdivo/nivolumab — all 0 records here) and other in-office-administered
         products (Nexplanon, IUDs) don't appear: they're billed as part of the clinical visit, captured in MEPS's
         Office-Based or Outpatient event files instead.
-        <span class="src-cite">Sources: <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h248a/h248adoc.pdf" target="_blank" rel="noopener">AHRQ MEPS HC-248A 2023 documentation</a> §2.0; <a href="https://meps.ahrq.gov/data_files/publications/mr37/mr37.pdf" target="_blank" rel="noopener">Methodology Report #37</a>, "Household Component" §.</span>
+        <span class="src-cite">Sources: <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h254a/h254adoc.pdf" data-cy-href="doc" target="_blank" rel="noopener">AHRQ MEPS <span data-cy="hc">HC-254A</span> <span data-cy="year">2024</span> documentation</a> §2.0; <a href="https://meps.ahrq.gov/data_files/publications/mr37/mr37.pdf" target="_blank" rel="noopener">Methodology Report #37</a>, "Household Component" §.</span>
       </p>
     </div>
 
@@ -129,7 +134,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       the data file enabling analysts to know the type of pharmacy from which a specific prescription was obtained
       if multiple pharmacies are listed" — so channel attribution is somewhat noisier for patients who use more
       than one pharmacy type.
-      <span class="src-cite">Source: <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h248a/h248adoc.pdf" target="_blank" rel="noopener">AHRQ MEPS HC-248A 2023 documentation</a>, "Type of Pharmacy" §.</span>
+      <span class="src-cite">Source: <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h254a/h254adoc.pdf" data-cy-href="doc" target="_blank" rel="noopener">AHRQ MEPS <span data-cy="hc">HC-254A</span> <span data-cy="year">2024</span> documentation</a>, "Type of Pharmacy" §.</span>
     </div>
 
     <!-- Dosage form -->
@@ -138,12 +143,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
     <div class="note">
       <strong>Official AHRQ decode table.</strong> Labels shown here (e.g. "Tablets" for <code>TABS</code>) come
-      verbatim from Appendix 1, "Definitions for RXFORM, Dosage Form," of AHRQ's own HC-248A documentation (558
-      codes). Some codes have no label because AHRQ's own table marks them "no definition for the dosage form" —
+      verbatim from <span data-cy="appendix">Appendix 2</span>, "Definitions for RXFORM, Dosage Form," of AHRQ's own <span data-cy="hc">HC-254A</span> documentation (<span data-cy="nForms">560</span>
+      codes). Some codes have no label because AHRQ's own table lists them with an asterisk (*) instead of a definition —
       for example <code>SOPN</code>, <code>SOAJ</code>, and <code>PSKT</code> are undefined even in the official
       source, not a gap in our mapping. The raw code is always shown alongside the label so you can verify it
       against the source yourself.
-      <span class="src-cite">Source: <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h248a/h248adoc.pdf" target="_blank" rel="noopener">AHRQ MEPS HC-248A 2023 documentation</a>, Appendix 1.</span>
+      <span class="src-cite">Source: <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h254a/h254adoc.pdf" data-cy-href="doc" target="_blank" rel="noopener">AHRQ MEPS <span data-cy="hc">HC-254A</span> <span data-cy="year">2024</span> documentation</a>, <span data-cy="appendix">Appendix 2</span>.</span>
     </div>
 
     <div class="note dedup-note">
@@ -153,13 +158,13 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     </div>
 
     <p class="source-note">
-      <strong>Source.</strong> AHRQ, <em>2023 Medical Expenditure Panel Survey</em>, Prescribed Medicines File
-      (HC-248A) — <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h248a/h248adoc.pdf" target="_blank" rel="noopener">official documentation</a>,
-      <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h248a/h248acb.pdf" target="_blank" rel="noopener">codebook</a>, and
+      <strong>Source.</strong> AHRQ, <em><span data-cy="year">2024</span> Medical Expenditure Panel Survey</em>, Prescribed Medicines File
+      (<span data-cy="hc">HC-254A</span>) — <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h254a/h254adoc.pdf" data-cy-href="doc" target="_blank" rel="noopener">official documentation</a>,
+      <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h254a/h254acb.pdf" data-cy-href="cb" target="_blank" rel="noopener">codebook</a>, and
       <a href="https://meps.ahrq.gov/data_files/publications/mr37/mr37.pdf" target="_blank" rel="noopener">Methodology Report #37</a> on data collection.
-      192,275 total records (matches AHRQ's published count exactly); 190,730 have a positive person-level weight
-      (PERWT23F). All statistics on this page are <strong>unweighted</strong> counts of the 187,060 fills with an
-      imputed drug name (5,215 fills with unimputed/missing RXDRGNAM excluded from the drug list). Days-supplied is
+      <span data-cy="nRecords">204,550</span> total records (matches AHRQ's published count exactly); <span data-cy="nWeighted">202,902</span> have a positive person-level weight
+      (<span data-cy="wt">PERWT24F</span>). All statistics on this page are <strong>unweighted</strong> counts of the <span data-cy="nFills">197,287</span> fills with an
+      imputed drug name (<span data-cy="nExcluded">7,263</span> fills with unimputed/missing RXDRGNAM excluded from the drug list). Days-supplied is
       excluded from day-based metrics for fills with missing (-8/-7) or non-numeric (999 = "taken as needed")
       RXDAYSUP — per AHRQ, no consistency edits were applied between quantity and days supplied, and no edits were
       made for very high values. Since the 2017 data, MEPS stopped asking households to report drug payments
@@ -177,6 +182,24 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
   padding: 0 clamp(20px, 4vw, 60px) 100px;
 }
 .dx-header { padding: 36px 0 20px; }
+.cycle-picker { display: flex; gap: 6px; margin: 4px 0 14px; }
+.cycle-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  font-family: var(--sans); font-size: 12px; font-weight: 400; letter-spacing: 0.04em;
+  color: var(--stone); background: transparent;
+  border: 1px solid var(--rule); border-radius: 20px; padding: 5px 14px; cursor: pointer;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.cycle-btn:hover { border-color: rgba(193,125,157,0.4); color: var(--ink); }
+.cycle-btn.active { background: var(--rose); color: #fff; border-color: var(--rose); }
+.cycle-btn.active .cycle-n { opacity: 0.8; }
+.cycle-n { font-size: 10px; font-weight: 300; letter-spacing: 0.02em; opacity: 0.7; }
+.cycle-notice {
+  margin: 0 0 14px; padding: 12px 16px; border: 1px dashed rgba(193,125,157,0.5); border-radius: 6px;
+  font-family: var(--sans); font-size: 13px; font-weight: 300; line-height: 1.6; color: var(--ink);
+  background: rgba(193,125,157,0.05);
+}
+.cycle-notice[hidden] { display: none; }
 .dx-title-row { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
 .dx-title {
   font-family: var(--serif); font-size: clamp(26px, 2.8vw, 36px);
@@ -426,7 +449,30 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 <script>
 (async () => {
 
-const DATA = await fetch('/data/meps_drug_payer_channel.json').then(r => r.json());
+// ── Cycles (s91): 2024 default; 2023 keeps the original meps_drug_payer_channel.json ──
+// Every number below is from AHRQ's own documentation for that year (h248adoc / h254adoc §2.0, Appendix)
+// or from the generated data file; nExcluded = nRecords − fills with an imputed drug name.
+const CYCLES = {
+  '2024': { file: '/data/meps2024_drug_payer_channel.json', hc: 'HC-254A', wt: 'PERWT24F', mailOrder: 'mail order or online',
+            appendix: 'Appendix 2', nForms: '560', nRecords: '204,550', nWeighted: '202,902', nExcluded: '7,263',
+            doc: 'https://meps.ahrq.gov/data_stats/download_data/pufs/h254a/h254adoc.pdf', cb: 'https://meps.ahrq.gov/data_stats/download_data/pufs/h254a/h254acb.pdf' },
+  '2023': { file: '/data/meps_drug_payer_channel.json', hc: 'HC-248A', wt: 'PERWT23F', mailOrder: 'mail-order or on-line',
+            appendix: 'Appendix 1', nForms: '558', nRecords: '192,275', nWeighted: '190,730', nExcluded: '5,215',
+            doc: 'https://meps.ahrq.gov/data_stats/download_data/pufs/h248a/h248adoc.pdf', cb: 'https://meps.ahrq.gov/data_stats/download_data/pufs/h248a/h248acb.pdf' },
+};
+const params = new URLSearchParams(location.search);
+const currentCycle = params.get('year') === '2023' ? '2023' : '2024';
+const CY = CYCLES[currentCycle];
+const DATA = await fetch(CY.file).then(r => r.json());
+{
+  const fill = { ...CY, year: currentCycle, nDrugs: DATA.meta.n_drugs.toLocaleString(),
+                 nFills: DATA.meta.n_fills_total.toLocaleString(), nPatients: DATA.meta.n_patients_total.toLocaleString() };
+  document.querySelectorAll('[data-cy]').forEach(el => { el.textContent = fill[el.dataset.cy]; });
+  document.querySelectorAll('[data-cy-href]').forEach(el => { el.href = CY[el.dataset.cyHref]; });
+  document.getElementById('cyc-badge').textContent = currentCycle;
+  document.querySelectorAll('#cycle-picker .cycle-btn').forEach(b => b.classList.toggle('active', b.dataset.cycle === currentCycle));
+  document.title = `MEPS ${currentCycle} — Drug Payer & Channel Explorer | Sisi`;
+}
 const drugs = DATA.drugs; // already sorted by fills desc
 const payerLabels = DATA.meta.payer_labels;
 const channelLabels = DATA.meta.channel_labels;
@@ -438,6 +484,28 @@ function formDisplay(code) {
 const byName = new Map(drugs.map(d => [d.name, d]));
 
 let selected = new Set([drugs[0].name]); // default: top drug by fills
+// Carry the selection across a year switch (?d=NAME|NAME); drugs missing from this year's file get a notice
+{
+  const wanted = (params.get('d') || '').split('|').filter(Boolean);
+  if (wanted.length) {
+    const found = wanted.filter(n => byName.has(n)), missing = wanted.filter(n => !byName.has(n));
+    if (found.length) selected = new Set(found);
+    if (missing.length) {
+      const other = currentCycle === '2024' ? '2023' : '2024';
+      const el = document.getElementById('cycle-notice');
+      el.innerHTML = `<strong>${missing.map(m => m.replace(/[<>&]/g, '')).join(', ')}</strong> ${missing.length > 1 ? 'are' : 'is'} in the ${other} file but not in the ${currentCycle} prescribed medicines file${found.length ? '' : ' — showing the top drug instead'}.`;
+      el.hidden = false;
+    }
+  }
+}
+document.querySelectorAll('#cycle-picker .cycle-btn').forEach(btn => btn.addEventListener('click', () => {
+  const c = btn.dataset.cycle;
+  if (c === currentCycle) return;
+  const url = new URL(location.href);
+  if (c === '2023') url.searchParams.set('year', '2023'); else url.searchParams.delete('year');
+  url.searchParams.set('d', [...selected].join('|'));
+  location.assign(url);
+}));
 let metricMode = 'dollars'; // 'dollars' | 'fills' | 'days' — shared across payer/channel/form charts
 let classTC1 = '';    // '' = all classes
 let classTC1Sub = ''; // '' = all sub-classes
@@ -687,12 +755,12 @@ function renderKPIs(agg) {
     <div class="kpi-card">
       <span class="kpi-lbl">Drugs selected</span>
       <span class="kpi-val">${agg.n_drugs}</span>
-      <span class="kpi-sub">of 532 in file</span>
+      <span class="kpi-sub">of ${DATA.meta.n_drugs} in file</span>
     </div>
     <div class="kpi-card">
       <span class="kpi-lbl">Fills</span>
       <span class="kpi-val">${agg.fills.toLocaleString()}</span>
-      <span class="kpi-sub">prescription fills, 2023</span>
+      <span class="kpi-sub">prescription fills, ${currentCycle}</span>
     </div>
     <div class="kpi-card">
       <span class="kpi-lbl">Unique patients</span>

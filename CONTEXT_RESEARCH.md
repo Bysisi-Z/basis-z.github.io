@@ -397,3 +397,20 @@ button — NOT a card on the `/research` gateway (see s84 change above).
 
 All 11 analysis pages + method-comparison + method-trends + method-age: `← NSFG Reports` back link.
 `/nsfg-reports.html` / `/meps-reports.html`: breadcrumb `← Decoding · Explorer`.
+
+---
+
+## MEPS 2024 update (s91, 2026-12-01)
+
+**Goal (user):** add MEPS 2024 like the NSFG cycle picker — keep 2023 exactly as it was, new year is the **default** tab.
+
+**Files.** 2023 keeps its original names (`meps_*.json`, `meps_exp_overview.json`, `meps_drug_payer_channel.json`) — byte-identical, never regenerated in place. 2024 = `public/data/meps2024_*` (27 sections + 27 splits + meta + `meps2024_exp_overview.json` + `meps2024_drug_payer_channel.json`, ~8.5 MB).
+Raw: `_data_sources/meps2024/` (gitignored): `h256.dta` (HC-256 FYC, released Aug 2026), `h254a.dta` (HC-254A Rx, Jul 2026; doc update 11/23/2026), docs + codebooks, `meps_source_crosswalk.json` (1,336 rows, Appendix 1 of h256doc), `meps_section_headings.json`, `rxform_official.json` (560 codes, Appendix 2 of h254adoc).
+
+**Scripts → `_data_sources/meps_shared/` (year-parameterised: `python3 <script> 2023|2024 [outdir]`).** `gen_meps_data.py`, `gen_meps_splits.py`, `gen_drug_payer_channel.py` (copies of the 2023 scripts with the year pulled out), `gen_exp_overview.py` (**rebuilt** — the original generator was never saved; truncation not rounding, curves = 200 percentiles, no curve if < 30 users — original cut-off was between 30 and 32), `extract_crosswalk.py`, `extract_rxform.py`, `exp_findings_numbers.py` (every number in the expenditure page's 5 findings; "100% OOP" = OOP share ≥ 99.9%, reproduces 625 / 3.4% for 2023). **Every script was validated by regenerating 2023 into /tmp and diffing against the live files: all identical.**
+
+**2024 questionnaire changes.** 67 variables dropped (child SDQ/CAHPS-style items etc.), 308 new. New supplements get their own sections (user's choice): `cancer_survivorship` (CSAQ, 147), `psaq` (Preventive Care & Lifestyle, 49), `esaq` (Health Experience & Caregiving — EQ-5D-5L, time burden, caregiving, sick leave, 66). Other unknown-to-the-name-rules variables are placed by AHRQ's own appendix heading (health status → functional, child preventive items → childrens_health, financial well-being + MEDDEBT42 → income, …); 2024 "other" section is empty. Note the 2023-only small section "Preventive Care & Behaviors" (3 vars) still exists in both years next to the new PSAQ section.
+**Value labels (2024 only):** categorical codes without a hand-written label use the .dta's embedded AHRQ value labels (sentence-cased), only when they cover every observed code. CFNAMT42 has none in the .dta → labels from h256cb.pdf p.217. 2023 still shows numeric codes for those variables (backfilling 2023 would change its files — not done, ask first).
+
+**UI.** `/research/meps`, `/research/meps-expenditure`, `/research/meps-drugs`: pill picker `2024 | 2023` (NSFG style), default 2024, `?year=2023` deep-links the old year. Explorer: in 2023 the three 2024 sections are still listed ("— new in 2024") and explain they weren't collected; a selected variable follows the switch (AGE23X ↔ AGE24X via the 2-digit year swap) or shows "New in 2024" / "2023 only". Panel note is dynamic (2024 = Panel 28 R3 / Panel 29 R1, per h256doc p.29). Expenditure page: 2024 findings = same 5 statements with 2024 numbers (each claim re-checked — all still hold). Drug page: switching reloads with `?year=&d=` (selected drugs carried over; missing ones get a notice); all doc quotes/links/counts per year, verified in h254adoc (204,550 records, 202,902 weighted, "mail order or online"); dosage-form note now says AHRQ marks undefined codes with "*" (the old "no definition for the dosage form" wording isn't in either doc).
+**Not updated:** `/meps-hrt-method.html` (2020–2023 trend — 2024 would be a 5th year column), `/meps-pcsk9-demo.html`, the overview page's panel/timeline examples and sample-size table (still 2023 — intro text now says the explorer defaults to 2024).
