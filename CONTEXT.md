@@ -220,7 +220,9 @@ All 40 real pages checked headless at 375 / 390 (phone) and 768 / 1024 (iPad), p
 - [ ] **MEPS deep-dive pages** — INSCOV23 (insurance), DLAYCA42 (delayed care), TOTSLF23 (OOP) — stubs in `meps-reports.html`
 
 ### Medium priority
-- [ ] **Writing** — more essays (Codex); `[slug].astro` shared template decision pending
+- [ ] **A Winter Experiment — revision** (user: "后期再进行修改"): Claude's review (s91) suggested tightening around "wasting time" as the core, compressing the first three reasons, cutting/moving the AI paragraph, and an ending that returns to the opening (mother's line / the lilac ball). Photo placement may also be adjusted. User edits ZH first, then EN is re-synced.
+- [ ] **`/yarn` easter egg** — still a placeholder; could link to `/writing/a-winter-experiment` and reuse its knitting photos once the user decides what the page should hold.
+- [ ] **Writing** — now 2 essays, both standalone `.astro` copies: decide on a shared template / single metadata source, and add previous/next essay links (see `CODEX_WRITING.md` Pending)
 - [ ] **Journey detail pages** — timeline cards link to `#`
 - [ ] **Moments** — add new cards as they happen
 
