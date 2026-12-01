@@ -136,24 +136,56 @@
     im.srcset = s.srcset;
     im.src = s.src;
   }
-  function show(i: number, animate = true) {
+  const fig = lb.querySelector<HTMLElement>('.lb-fig')!;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let token = 0;
+  const setFig = (x: number, y: number, o: number, t: string) => {
+    fig.style.transition = t;
+    fig.style.transform = x || y ? `translate3d(${x}px, ${y}px, 0)` : '';
+    fig.style.opacity = o === 1 ? '' : String(o);
+  };
+  function apply(s: Slide) {
+    img.sizes = '100vw';
+    img.srcset = s.srcset;
+    img.src = s.src;
+    img.width = s.w;
+    img.height = s.h;
+    img.alt = s.caption || s.album;
+    albumEl.textContent = s.album;
+    textEl.textContent = s.caption;
+    count.textContent = `${pad(cur + 1)} — ${pad(list.length)}`;
+  }
+  // dir: +1 = next (current photo leaves to the left, new one enters from the right)
+  function show(i: number, animate = true, dir = 0, fromX = 0) {
     cur = (i + list.length) % list.length;
     const s = slideOf(list[cur]);
-    const apply = () => {
-      img.sizes = '100vw';
-      img.srcset = s.srcset;
-      img.src = s.src;
-      img.width = s.w;
-      img.height = s.h;
-      img.alt = s.caption || s.album;
-      albumEl.textContent = s.album;
-      textEl.textContent = s.caption;
-      count.textContent = `${pad(cur + 1)} — ${pad(list.length)}`;
-      img.classList.remove('fading');
-    };
-    if (animate) { img.classList.add('fading'); setTimeout(apply, 180); } else apply();
+    const my = ++token;
     history.replaceState(null, '', '#' + s.id);
     preload(cur + 1); preload(cur - 1);
+    if (!animate) { apply(s); setFig(0, 0, 1, 'none'); return; }
+    if (reduce || !dir) {
+      img.classList.add('fading');
+      setTimeout(() => { if (my !== token) return; apply(s); img.classList.remove('fading'); }, 180);
+      return;
+    }
+    const w = Math.min(innerWidth, 900);
+    const ease = 'cubic-bezier(.22,.61,.36,1)';
+    // leave: keep moving in the swipe direction
+    setFig(fromX, 0, 1, 'none');
+    void fig.offsetWidth;
+    setFig(-dir * w * 0.55, 0, 0, `transform .22s ${ease}, opacity .22s ease`);
+    setTimeout(() => {
+      if (my !== token) return;
+      apply(s);
+      setFig(dir * w * 0.35, 0, 0, 'none');
+      const enter = () => {
+        if (my !== token) return;
+        void fig.offsetWidth;
+        setFig(0, 0, 1, `transform .34s ${ease}, opacity .28s ease`);
+      };
+      // wait briefly for the new photo so it slides in already drawn
+      Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 260))]).then(enter);
+    }, 200);
   }
   function open(el: HTMLElement) {
     list = visibleItems();
@@ -168,7 +200,7 @@
     lb.classList.remove('show');
     document.body.classList.remove('lb-open');
     history.replaceState(null, '', location.pathname + location.search);
-    setTimeout(() => { lb.hidden = true; }, 450);
+    setTimeout(() => { lb.hidden = true; setFig(0, 0, 1, 'none'); }, 450);
     lastFocus?.focus();
   }
 
@@ -177,22 +209,40 @@
     if (el) open(el);
   });
   lb.querySelector('.lb-close')!.addEventListener('click', close);
-  lb.querySelector('.lb-prev')!.addEventListener('click', () => show(cur - 1));
-  lb.querySelector('.lb-next')!.addEventListener('click', () => show(cur + 1));
+  lb.querySelector('.lb-prev')!.addEventListener('click', () => show(cur - 1, true, -1));
+  lb.querySelector('.lb-next')!.addEventListener('click', () => show(cur + 1, true, 1));
   lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
   document.addEventListener('keydown', (e) => {
     if (lb.hidden) return;
     if (e.key === 'Escape') close();
-    else if (e.key === 'ArrowRight') show(cur + 1);
-    else if (e.key === 'ArrowLeft') show(cur - 1);
+    else if (e.key === 'ArrowRight') show(cur + 1, true, 1);
+    else if (e.key === 'ArrowLeft') show(cur - 1, true, -1);
   });
-  let sx = 0, sy = 0;
-  lb.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-  lb.addEventListener('touchend', (e) => {
-    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1));
-    else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) close();
+  // touch: the photo follows the finger, then slides out / snaps back
+  let sx = 0, sy = 0, axis: '' | 'x' | 'y' = '', tracking = false;
+  lb.addEventListener('touchstart', (e) => {
+    if (e.touches.length !== 1 || (e.target as HTMLElement).closest('.lb-btn')) { tracking = false; return; }
+    sx = e.touches[0].clientX; sy = e.touches[0].clientY; axis = ''; tracking = true;
   }, { passive: true });
+  lb.addEventListener('touchmove', (e) => {
+    if (!tracking || reduce) return;
+    const dx = e.touches[0].clientX - sx, dy = e.touches[0].clientY - sy;
+    if (!axis && Math.hypot(dx, dy) > 8) axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (axis === 'x') setFig(dx, 0, 1 - Math.min(Math.abs(dx) / innerWidth, 1) * 0.35, 'none');
+    else if (axis === 'y' && dy > 0) setFig(0, dy, 1 - Math.min(dy / innerHeight, 1) * 0.6, 'none');
+  }, { passive: true });
+  lb.addEventListener('touchend', (e) => {
+    if (!tracking) return;
+    tracking = false;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    const snap = 'transform .3s cubic-bezier(.22,.61,.36,1), opacity .3s ease';
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) {
+      const dir = dx < 0 ? 1 : -1;
+      show(cur + dir, true, dir, reduce ? 0 : dx);
+    } else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) close();
+    else if (axis) setFig(0, 0, 1, snap);
+  }, { passive: true });
+  lb.addEventListener('touchcancel', () => { if (tracking) { tracking = false; setFig(0, 0, 1, 'transform .3s ease, opacity .3s ease'); } }, { passive: true });
   img.addEventListener('contextmenu', (e) => e.preventDefault());
 
   // deep link: /photography#oeschinensee-07 opens that photo
