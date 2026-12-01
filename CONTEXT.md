@@ -177,7 +177,7 @@ Index + 1 essay (`/writing/put-on-the-tie`). Details → `CODEX_WRITING.md`.
 **Sky-blue section palette:** `BaseLayout` sets `<html data-section="{first path segment}">`; `global.css` overrides `--rose`/`--rose-light`/`--accent` to `#3E8ACC`/`#D3E6F6` for `html[data-section="writing"]` (nav pill, numbers, ZH titles, toggles all follow). Use `var(--rose)`, never hardcoded pink, in writing pages.
 
 ### Moments (`/moments`) ✅
-3-column flex (NOT CSS columns — Safari bug). 16 cards live. Click-to-focus interaction. Cards: ferris wheel · pollen · pipa · chinese garden · library · rowing · geese · glass deck · lucerne dusk · plane home · palais des nations · dunhuang · grandma temple · saxer sunset · lunar eclipse · eras tour · **strasbourg afternoon** (s91, 2026-10, top of col 2, landscape; HEIC → jpg 1600px, EXIF/GPS stripped).
+3-column flex (NOT CSS columns — Safari bug). 16 cards live. Click-to-focus interaction. Cards: ferris wheel · pollen · pipa · chinese garden · library · rowing · geese · glass deck · lucerne dusk · plane home · palais des nations · dunhuang · grandma temple · saxer sunset · lunar eclipse · eras tour · **strasbourg afternoon** (s91, top of col 2) · **lake lucerne boat lunch** (s91, top of col 3, portrait). New HEICs: `sips` → jpg 1600px, then PIL `exif_transpose` + save without EXIF (fixes rotation, strips GPS).
 
 ### S² Capital (`/capital`) 🟡 — s87, replaces "A Collection of Rabbit Holes"
 Virtual investment firm: $100M simulated capital, real prices, live split-flap fund value, benchmarks (SPY / XLV / IBB), Investment History, Trades blotter, Research list, `/capital/team/`. **⚠️ Demo data is currently live.** Everything else → **`CONTEXT_S2_CAPITAL.md`**.
