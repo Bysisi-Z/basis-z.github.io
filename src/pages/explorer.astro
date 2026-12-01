@@ -18,7 +18,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         <p>Nature always shares the most breathtaking beauty and the most touching moments.</p>
       </div>
       <p class="intro-p">Nature has no preferences, so it simply stays true to what it is. Over time, that became a part of me. I prefer curiosity over certainty, understanding over judgment, and self-honesty over sugarcoating.</p>
-      <p class="intro-p">I usually describe myself as an <strong class="text-blue">ONTP</strong>.</p>
+      <p class="intro-p">I usually describe myself as an <strong class="text-blue">O<span class="ontp-note">(outdoor)</span>NTP</strong>.</p>
       <p class="intro-p">I gain energy outdoors. Some of my favorite days begin before sunrise, with a train ride toward the mountains and no particular urgency beyond seeing where the trail leads.</p>
       <p class="intro-p">Curiosity has pulled me in many unexpected directions. Over the years, it has led me to languages, musical instruments, history, strategy, photography, long conversations, different cities, and even countries.</p>
       <p class="intro-p">This website is simply a collection of things I have done, things I am doing, and things I find interesting, beautiful, or worth exploring: places I have visited, ideas I have encountered, questions I am still thinking about, and whatever happens to catch my eye.</p>
@@ -192,6 +192,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
   .intro-p strong.text-blue {
     color: #4a7fc1;
+  }
+  .ontp-note {
+    font-weight: 400;
+    font-size: 0.8em;
+    margin: 0 0.12em;
   }
   .intro-bold {
     font-family: var(--serif);
