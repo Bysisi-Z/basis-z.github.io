@@ -1,0 +1,144 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { albums, theme, themeSetting } from '../../lib/gallery.mjs';
+import '../../styles/gallery.css';
+import GalleryThemeScript from '../../components/GalleryThemeScript.astro';
+
+// Every album that has an official webcam (set in gallery.json → `webcam`).
+const cams = albums
+  .filter((a) => a.webcam)
+  .map((a) => ({ ...a, host: new URL(a.webcam).hostname.replace(/^www\./, '') }));
+---
+
+<BaseLayout title="Live Webcams — Nature" description="Official live webcams for the places in the Nature albums.">
+  <div class="gal" data-theme={theme}>
+    {themeSetting === 'auto' && <GalleryThemeScript />}
+    <div class="wc">
+      <a class="wc-back" href="/photography">← Nature</a>
+      <header class="wc-head">
+        <h1 class="wc-title">Live Webcams</h1>
+        <p class="wc-sub">How these places look right now.</p>
+      </header>
+
+      <ul class="wc-list">
+        {cams.map((a, i) => (
+          <li class="wc-row">
+            <a class="wc-thumb" href={`/photography/album/${a.slug}`} aria-label={`${a.title} album`}>
+              <img
+                src={a.cover.thumb}
+                width={a.cover.width}
+                height={a.cover.height}
+                style={a.coverPosition ? `object-position:${a.coverPosition}` : undefined}
+                alt=""
+                loading={i < 8 ? "eager" : "lazy"}
+                decoding="async"
+              />
+            </a>
+            <div class="wc-text">
+              <a class="wc-name" href={a.webcam} target="_blank" rel="noopener">{a.title}</a>
+              <p class="wc-place">{a.place}</p>
+            </div>
+            <a class="wc-url" href={a.webcam} target="_blank" rel="noopener">{a.host} <span aria-hidden="true">↗</span></a>
+          </li>
+        ))}
+      </ul>
+
+      <p class="wc-note">Links go to the official webcam pages of each region, lake or mountain railway. Some cameras only show daylight images.</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .gal {
+    padding: clamp(40px, 6vw, 96px) clamp(16px, 4vw, 64px) clamp(64px, 8vw, 120px);
+  }
+  .wc { max-width: 920px; margin: 0 auto; }
+  .wc-back {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--g-muted);
+    text-decoration: none;
+  }
+  .wc-back:hover { color: var(--g-ink); }
+  .wc-head {
+    margin: 22px 0 clamp(20px, 3vw, 36px);
+    padding-bottom: clamp(18px, 2vw, 28px);
+    border-bottom: 1px solid var(--g-rule);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px 40px;
+  }
+  .wc-title {
+    margin: 0;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: clamp(36px, 5vw, 76px);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: var(--g-ink);
+  }
+  .wc-sub {
+    margin: 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(17px, 1.5vw, 21px);
+    color: var(--g-soft);
+  }
+
+  .wc-list { list-style: none; margin: 0; padding: 0; }
+  .wc-row {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 24px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--g-rule);
+  }
+  .wc-thumb { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--g-tile); }
+  .wc-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+  .wc-thumb:hover img { transform: scale(1.05); }
+  .wc-name {
+    font-family: var(--serif);
+    font-size: clamp(21px, 2vw, 26px);
+    line-height: 1.2;
+    color: var(--g-ink);
+    text-decoration: none;
+  }
+  .wc-name:hover { text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+  .wc-place {
+    margin: 6px 0 0;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--g-muted);
+  }
+  .wc-url {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--g-soft);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .wc-url:hover { color: var(--g-ink); }
+  .wc-note {
+    margin: 28px 0 0;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--g-soft);
+  }
+
+  @media (max-width: 600px) {
+    .wc-row { grid-template-columns: 88px minmax(0, 1fr); gap: 4px 16px; }
+    .wc-thumb { grid-row: span 2; }
+    .wc-text { align-self: end; }
+    .wc-url { grid-column: 2; align-self: start; font-size: 12px; white-space: normal; overflow-wrap: anywhere; }
+  }
+</style>

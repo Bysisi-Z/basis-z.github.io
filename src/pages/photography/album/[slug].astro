@@ -37,6 +37,7 @@ const { album, next } = Astro.props;
         <p class="ah-num">Album {album.number}</p>
         <h1 class="ah-title">{album.title}</h1>
         <p class="ah-meta">{album.place}<span>·</span>{album.photos.length} photographs</p>
+        {album.webcam && <a class="ah-cam" href={album.webcam} target="_blank" rel="noopener"><i aria-hidden="true"></i>Live webcam <span aria-hidden="true">↗</span></a>}
       </div>
     </section>
 
@@ -68,6 +69,10 @@ const { album, next } = Astro.props;
       <a class="a-guide" href="/trails">
         <span class="a-foot-label">Where these were taken</span>
         <span class="a-foot-title">Trails map <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="a-guide" href="/photography/webcams">
+        <span class="a-foot-label">How it looks right now</span>
+        <span class="a-foot-title">Live webcams <span aria-hidden="true">→</span></span>
       </a>
       {next && next.slug !== album.slug && (
         <a class="a-next" href={`/photography/album/${next.slug}`}>
@@ -172,6 +177,24 @@ const { album, next } = Astro.props;
     color: var(--g-soft);
   }
   .ah-meta span { margin: 0 10px; opacity: 0.5; }
+  .ah-cam {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 14px;
+    padding: 7px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.45);
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--g-soft);
+    text-decoration: none;
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
+  }
+  .ah-cam i { width: 6px; height: 6px; border-radius: 50%; background: #e0605a; box-shadow: 0 0 0 3px rgba(224, 96, 90, 0.25); }
+  .ah-cam:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.8); color: #fff; }
 
   .a-intro {
     max-width: 640px;
