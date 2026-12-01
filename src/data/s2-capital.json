@@ -30,8 +30,8 @@
     {
       "ticker": "MRK",
       "name": "Merck & Co.",
-      "lastPrice": 141.32,
-      "lastPriceDate": "2026-11-27",
+      "lastPrice": 142.16,
+      "lastPriceDate": "2026-11-30",
       "country": "US",
       "currency": "USD"
     }
@@ -44,8 +44,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 659.67,
-      "lastPrice": 728.32,
-      "lastPriceDate": "2026-11-27",
+      "lastPrice": 732.92,
+      "lastPriceDate": "2026-11-30",
       "country": "US",
       "group": "broad",
       "label": "S&P 500",
@@ -94,8 +94,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 136.16,
-      "lastPrice": 184.2,
-      "lastPriceDate": "2026-11-27",
+      "lastPrice": 183.3,
+      "lastPriceDate": "2026-11-30",
       "country": "US",
       "group": "sector",
       "label": "Health Care (XLV)",
@@ -110,8 +110,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 141.19,
-      "lastPrice": 219.6,
-      "lastPriceDate": "2026-11-27",
+      "lastPrice": 220.49,
+      "lastPriceDate": "2026-11-30",
       "country": "US",
       "group": "sector",
       "label": "Nasdaq Biotech (IBB)",
@@ -143,14 +143,14 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 17.2,
       "baseFx": 0.12861,
-      "lastPrice": 14.18,
-      "lastPriceDate": "2026-11-27",
+      "lastPrice": 14.54,
+      "lastPriceDate": "2026-11-30",
       "country": "HK",
       "group": "sector",
       "label": "HK Biotech",
       "color": "#C7609B",
       "currency": "HKD",
-      "lastFx": 0.127609
+      "lastFx": 0.127756
     }
   ],
   "trades": [
@@ -1527,6 +1527,10 @@
       [
         "2026-11-27",
         4.153
+      ],
+      [
+        "2026-11-30",
+        4.147
       ]
     ]
   },
@@ -5721,6 +5725,20 @@
         "512010.SS": 0.058223,
         "3069.HK": 1.809496
       }
+    },
+    {
+      "date": "2026-11-30",
+      "value": 120238110.64,
+      "cash": 84415923.04,
+      "benchmarks": {
+        "SPY": 732.92,
+        "510300.SS": 0.62455,
+        "2828.HK": 10.023736,
+        "XLV": 183.3,
+        "IBB": 220.49,
+        "512010.SS": 0.058223,
+        "3069.HK": 1.858096
+      }
     }
   ],
   "news": [
@@ -6818,6 +6836,10 @@
         [
           "2026-11-27",
           1.198322
+        ],
+        [
+          "2026-11-30",
+          1.195357
         ]
       ],
       "EUR": [
@@ -7852,6 +7874,10 @@
         [
           "2026-11-27",
           1.097213
+        ],
+        [
+          "2026-11-30",
+          1.093326
         ]
       ],
       "HKD": [
@@ -8886,6 +8912,10 @@
         [
           "2026-11-27",
           0.127609
+        ],
+        [
+          "2026-11-30",
+          0.127756
         ]
       ],
       "CNY": [
@@ -9919,6 +9949,10 @@
         ],
         [
           "2026-11-27",
+          0.15006
+        ],
+        [
+          "2026-11-30",
           0.15006
         ]
       ]
