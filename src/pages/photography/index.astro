@@ -38,7 +38,10 @@ const photos = albums.flatMap((a) => a.photos.map((p) => ({ ...p, album: a })));
             {a.webcam && <a href={a.webcam} target="_blank" rel="noopener">Live webcam ↗</a>}
           </div>
         ))}
-        <a class="gf-trails" href="/trails">Trails map →</a>
+        <div class="gf-links">
+          <a class="gf-trails" href="/trails">Trails map →</a>
+          <a class="gf-trails" href="/photography/webcams">Live webcams →</a>
+        </div>
       </nav>
 
       <!-- Square wall: every photo, centre-cropped; click opens the full frame -->
@@ -129,12 +132,29 @@ const photos = albums.flatMap((a) => a.photos.map((p) => ({ ...p, album: a })));
   }
 
   /* ── Filter ── */
+  /* Sticky sidebar never taller than the screen: the album list scrolls inside it,
+     the album info + map/webcam links stay pinned at the bottom. */
   .gal-filter {
     position: sticky;
     top: 84px;
+    max-height: calc(100vh - 84px - 24px);
+    display: flex;
+    flex-direction: column;
     font-family: var(--sans);
     font-size: 13px;
   }
+  .gal-filter > ul {
+    flex: 0 1 auto;
+    min-height: 120px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--g-rule) transparent;
+    padding-right: 6px;
+  }
+  .gf-label, .gf-info, .gf-links { flex-shrink: 0; }
+  .gf-links { display: flex; flex-direction: column; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--g-rule); }
+  @media (max-height: 820px) { .gf-btn { padding: 3px 0; } .gf-info { margin-top: 14px; padding-top: 12px; gap: 7px; } }
   .gf-label {
     margin: 0 0 14px;
     font-size: 11px;
@@ -181,7 +201,7 @@ const photos = albums.flatMap((a) => a.photos.map((p) => ({ ...p, album: a })));
   }
   .gf-info a:hover,
   .gf-trails:hover { color: var(--g-soft); }
-  .gf-trails { display: inline-block; margin-top: 28px; color: var(--g-soft); }
+  .gf-trails { display: inline-block; color: var(--g-soft); }
 
   /* ── Square wall ── */
   .sq-grid {
@@ -229,12 +249,14 @@ const photos = albums.flatMap((a) => a.photos.map((p) => ({ ...p, album: a })));
 
   @media (max-width: 760px) {
     .gal-body { grid-template-columns: 1fr; }
-    .gal-filter { position: static; }
+    .gal-filter { position: static; max-height: none; }
+    .gal-filter > ul { overflow: visible; min-height: 0; padding-right: 0; }
+    .gf-links { flex-direction: row; gap: 18px; margin-top: 14px; padding-top: 0; border-top: 0; }
     .gf-label { display: none; }
     .gal-filter ul { flex-direction: row; flex-wrap: wrap; gap: 4px 18px; }
     .gf-info { margin-top: 12px; padding-top: 12px; flex-direction: row; flex-wrap: wrap; gap: 8px 18px; align-items: baseline; }
     .gf-meta br { display: none; }
-    .gf-trails { margin-top: 14px; color: var(--g-ink); }
+    .gf-trails { color: var(--g-ink); }
     .sq-grid { grid-template-columns: repeat(2, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) {
