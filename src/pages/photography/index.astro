@@ -15,7 +15,7 @@ const photos = albums.flatMap((a) => a.photos.map((p) => ({ ...p, album: a })));
       <h1 class="gal-title">Nature</h1>
       <div class="gal-head-r">
         <p class="gal-sub">Nature never judges.</p>
-        <a class="gal-cams" href="/photography/webcams"><i aria-hidden="true"></i>Live webcams →</a>
+        <a class="gal-cams" href="/photography/webcams"><svg class="gi" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M15.5 10.5l6-3.5v10l-6-3.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="6.5" cy="10" r="1.4" fill="#e0605a"/></svg>Live webcams →</a>
       </div>
     </header>
 
@@ -39,8 +39,8 @@ const photos = albums.flatMap((a) => a.photos.map((p) => ({ ...p, album: a })));
           </div>
         ))}
         <div class="gf-links">
-          <a class="gf-trails" href="/trails">Trails map →</a>
-          <a class="gf-trails" href="/photography/webcams">Live webcams →</a>
+          <a class="gf-trails" href="/trails"><svg class="gi" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6.5l5.5-2.5 7 2.5L21 4v13.5L15.5 20l-7-2.5L3 20z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8.5 4v13.5M15.5 6.5V20" stroke="currentColor" stroke-width="1.3"/></svg>Trails map →</a>
+          <a class="gf-trails" href="/photography/webcams"><svg class="gi" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M15.5 10.5l6-3.5v10l-6-3.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="6.5" cy="10" r="1.4" fill="#e0605a"/></svg>Live webcams →</a>
         </div>
       </nav>
 
@@ -110,7 +110,7 @@ const photos = albums.flatMap((a) => a.photos.map((p) => ({ ...p, album: a })));
   .gal-cams {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: 0;
     font-family: var(--sans);
     font-size: 11px;
     letter-spacing: 0.2em;
@@ -118,7 +118,6 @@ const photos = albums.flatMap((a) => a.photos.map((p) => ({ ...p, album: a })));
     color: var(--g-soft);
     text-decoration: none;
   }
-  .gal-cams i { width: 6px; height: 6px; border-radius: 50%; background: #e0605a; box-shadow: 0 0 0 3px rgba(224, 96, 90, 0.22); }
   .gal-cams:hover { color: var(--g-ink); }
   @media (max-width: 760px) { .gal-head-r { align-items: flex-start; } }
 
@@ -201,7 +200,9 @@ const photos = albums.flatMap((a) => a.photos.map((p) => ({ ...p, album: a })));
   }
   .gf-info a:hover,
   .gf-trails:hover { color: var(--g-soft); }
-  .gf-trails { display: inline-block; color: var(--g-soft); }
+  .gf-trails { display: inline-flex; align-items: center; color: var(--g-soft); }
+  .gi { width: 1.75em; height: 1.75em; margin-right: 9px; flex-shrink: 0; transition: transform 0.3s ease; }
+  .gf-trails:hover .gi, .gal-cams:hover .gi { transform: translateY(-1px) rotate(-6deg); }
 
   /* ── Square wall ── */
   .sq-grid {

@@ -37,7 +37,7 @@ const { album, next } = Astro.props;
         <p class="ah-num">Album {album.number}</p>
         <h1 class="ah-title">{album.title}</h1>
         <p class="ah-meta">{album.place}<span>·</span>{album.photos.length} photographs</p>
-        {album.webcam && <a class="ah-cam" href={album.webcam} target="_blank" rel="noopener"><i aria-hidden="true"></i>Live webcam <span aria-hidden="true">↗</span></a>}
+        {album.webcam && <a class="ah-cam" href={album.webcam} target="_blank" rel="noopener"><svg class="ah-cam-i" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="6.5" width="13" height="11" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M15.5 10.5l6-3.5v10l-6-3.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="6.5" cy="10" r="1.4" fill="#e0605a"/></svg>Live webcam <span aria-hidden="true">↗</span></a>}
       </div>
     </section>
 
@@ -193,7 +193,7 @@ const { album, next } = Astro.props;
     text-decoration: none;
     transition: background 0.25s, color 0.25s, border-color 0.25s;
   }
-  .ah-cam i { width: 6px; height: 6px; border-radius: 50%; background: #e0605a; box-shadow: 0 0 0 3px rgba(224, 96, 90, 0.25); }
+  .ah-cam-i { width: 18px; height: 18px; flex-shrink: 0; }
   .ah-cam:hover { background: rgba(255, 255, 255, 0.14); border-color: rgba(255, 255, 255, 0.8); color: #fff; }
 
   .a-intro {
