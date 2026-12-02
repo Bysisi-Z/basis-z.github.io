@@ -30,8 +30,8 @@
     {
       "ticker": "MRK",
       "name": "Merck & Co.",
-      "lastPrice": 142.16,
-      "lastPriceDate": "2026-11-30",
+      "lastPrice": 141.1,
+      "lastPriceDate": "2026-12-01",
       "country": "US",
       "currency": "USD"
     }
@@ -44,8 +44,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 659.67,
-      "lastPrice": 732.92,
-      "lastPriceDate": "2026-11-30",
+      "lastPrice": 739.05,
+      "lastPriceDate": "2026-12-01",
       "country": "US",
       "group": "broad",
       "label": "S&P 500",
@@ -61,8 +61,8 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 4.596,
       "baseFx": 0.140615,
-      "lastPrice": 4.183,
-      "lastPriceDate": "2026-11-30",
+      "lastPrice": 4.159,
+      "lastPriceDate": "2026-12-01",
       "country": "CN",
       "group": "broad",
       "label": "CSI 300",
@@ -78,14 +78,14 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 94.52,
       "baseFx": 0.12861,
-      "lastPrice": 79.04,
-      "lastPriceDate": "2026-11-30",
+      "lastPrice": 78.8,
+      "lastPriceDate": "2026-12-01",
       "country": "HK",
       "group": "broad",
       "label": "HSCEI",
       "color": "#C7609B",
       "currency": "HKD",
-      "lastFx": 0.127756
+      "lastFx": 0.127679
     },
     {
       "ticker": "XLV",
@@ -94,8 +94,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 136.16,
-      "lastPrice": 183.3,
-      "lastPriceDate": "2026-11-30",
+      "lastPrice": 180.79,
+      "lastPriceDate": "2026-12-01",
       "country": "US",
       "group": "sector",
       "label": "Health Care (XLV)",
@@ -110,8 +110,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 141.19,
-      "lastPrice": 220.49,
-      "lastPriceDate": "2026-11-30",
+      "lastPrice": 219.51,
+      "lastPriceDate": "2026-12-01",
       "country": "US",
       "group": "sector",
       "label": "Nasdaq Biotech (IBB)",
@@ -126,8 +126,8 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 0.43,
       "baseFx": 0.140615,
-      "lastPrice": 0.387,
-      "lastPriceDate": "2026-11-30",
+      "lastPrice": 0.383,
+      "lastPriceDate": "2026-12-01",
       "country": "CN",
       "group": "sector",
       "label": "CSI 300 Health Care",
@@ -143,14 +143,14 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 17.2,
       "baseFx": 0.12861,
-      "lastPrice": 14.57,
-      "lastPriceDate": "2026-11-30",
+      "lastPrice": 14.64,
+      "lastPriceDate": "2026-12-01",
       "country": "HK",
       "group": "sector",
       "label": "HK Biotech",
       "color": "#C7609B",
       "currency": "HKD",
-      "lastFx": 0.127756
+      "lastFx": 0.127679
     }
   ],
   "trades": [
@@ -1531,6 +1531,10 @@
       [
         "2026-11-30",
         4.147
+      ],
+      [
+        "2026-12-01",
+        4.207
       ]
     ]
   },
@@ -5739,6 +5743,20 @@
         "512010.SS": 0.058073,
         "3069.HK": 1.861405
       }
+    },
+    {
+      "date": "2026-12-01",
+      "value": 119980871.47,
+      "cash": 84425787.97,
+      "benchmarks": {
+        "SPY": 739.05,
+        "510300.SS": 0.6241,
+        "2828.HK": 10.061105,
+        "XLV": 180.79,
+        "IBB": 219.51,
+        "512010.SS": 0.057473,
+        "3069.HK": 1.869221
+      }
     }
   ],
   "news": [
@@ -6840,6 +6858,10 @@
         [
           "2026-11-30",
           1.195357
+        ],
+        [
+          "2026-12-01",
+          1.188453
         ]
       ],
       "EUR": [
@@ -7878,6 +7900,10 @@
         [
           "2026-11-30",
           1.093326
+        ],
+        [
+          "2026-12-01",
+          1.088293
         ]
       ],
       "HKD": [
@@ -8916,6 +8942,10 @@
         [
           "2026-11-30",
           0.127756
+        ],
+        [
+          "2026-12-01",
+          0.127679
         ]
       ],
       "CNY": [
@@ -9953,6 +9983,10 @@
         ],
         [
           "2026-11-30",
+          0.15006
+        ],
+        [
+          "2026-12-01",
           0.15006
         ]
       ]
