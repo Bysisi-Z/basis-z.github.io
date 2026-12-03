@@ -30,8 +30,8 @@
     {
       "ticker": "MRK",
       "name": "Merck & Co.",
-      "lastPrice": 142.72,
-      "lastPriceDate": "2026-12-02",
+      "lastPrice": 142.73,
+      "lastPriceDate": "2026-12-03",
       "country": "US",
       "currency": "USD"
     }
@@ -44,8 +44,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 659.67,
-      "lastPrice": 738.86,
-      "lastPriceDate": "2026-12-02",
+      "lastPrice": 739.27,
+      "lastPriceDate": "2026-12-03",
       "country": "US",
       "group": "broad",
       "label": "S&P 500",
@@ -94,8 +94,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 136.16,
-      "lastPrice": 183.84,
-      "lastPriceDate": "2026-12-02",
+      "lastPrice": 182.5,
+      "lastPriceDate": "2026-12-03",
       "country": "US",
       "group": "sector",
       "label": "Health Care (XLV)",
@@ -110,8 +110,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 141.19,
-      "lastPrice": 226.34,
-      "lastPriceDate": "2026-12-02",
+      "lastPrice": 226.84,
+      "lastPriceDate": "2026-12-03",
       "country": "US",
       "group": "sector",
       "label": "Nasdaq Biotech (IBB)",
@@ -1539,6 +1539,10 @@
       [
         "2026-12-02",
         4.215
+      ],
+      [
+        "2026-12-03",
+        4.213
       ]
     ]
   },
@@ -5772,6 +5776,20 @@
         "2828.HK": 9.978916,
         "XLV": 183.84,
         "IBB": 226.34,
+        "512010.SS": 0.057029,
+        "3069.HK": 1.874077
+      }
+    },
+    {
+      "date": "2026-12-03",
+      "value": 120411373.2,
+      "cash": 84445554.15,
+      "benchmarks": {
+        "SPY": 739.27,
+        "510300.SS": 0.622965,
+        "2828.HK": 9.978916,
+        "XLV": 182.5,
+        "IBB": 226.84,
         "512010.SS": 0.057029,
         "3069.HK": 1.874077
       }
