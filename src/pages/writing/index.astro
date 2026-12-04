@@ -51,6 +51,22 @@ const essays = [
 <BaseLayout title="Wandering" description="Short essays on thought, memory, and small shifts in perspective.">
   <div class="writing-index">
     <h1 class="sr-only">Wandering</h1>
+    <section class="wd-note" data-lang="en" aria-label="A note before reading">
+      <div class="wd-note-head">
+        <span class="wd-note-label"><span data-l="en">A note before reading</span><span data-l="zh">写在前面</span></span>
+        <span class="wd-lang" role="group" aria-label="Language"><button type="button" data-set="zh">中文</button><span>/</span><button type="button" data-set="en">EN</button></span>
+      </div>
+      <div class="wd-note-body" data-l="en">
+        <p>I have kept up a long habit of writing, but making my writing public is something I am less at ease with. My thinking is always flowing and iterating, while an essay is a fairly static slice of it. Read on and you will find that, over time, my views on some things have changed; by the time you read a piece, I may already have changed my mind. If these changes stayed private, it wouldn’t matter. I could watch myself go from “mountains are mountains” to “mountains are not mountains,” and perhaps, in the end, back to “mountains are mountains” again. But a reader can’t see that process.</p>
+        <p>And self-expression always carries opinions. Opinions are not unshakeable truths, especially when you stress and defend them, perhaps a little to the “extreme.” I deeply understand and admire people who hold their own views and live by them, but when it comes to me, I am afraid of being exposed and judged.</p>
+        <p>I am trying to change that, and to speak in my own voice more freely. I will keep writing, and will selectively publish pieces I have shared on other platforms before, or never shared at all. I hope we can keep an open conversation, and an understanding.</p>
+      </div>
+      <div class="wd-note-body" data-l="zh">
+        <p>我保持着长期写作的习惯，但是把文章公开是我不那么适应的事情，我的想法一直处于高度流动和迭代中，而文章是一个相对静态的切片，你看你会发现随着时间的变化我对一些事情的看法发生了变化，或者当你读到一篇文章的时候我已经改变了我的想法。这些变化如果一直处于隐私状态是无所谓的，我可以看见我从‘看山是山’到‘看山不是山’，也许最后再次回到‘看山是山’，但是读者没有办法看到这个过程。</p>
+        <p>而自我表达总是会有观点，观点不是颠扑不破的真理，尤其你在强调和捍卫它的时候也许会有一点‘极端’，我自己非常能够理解和欣赏有自己的观点并且知行合一去实践的人，但是轮到自己身上我也会害怕暴露和被评价。</p>
+        <p>我在试图改变这样的认知，能够更放松地发出自己的声音，我会持续输出并且选择性地发布一些我过往在其他平台发布过或者没有发布过的文章。希望我们保持一种开放的沟通和理解。</p>
+      </div>
+    </section>
     <section class="essay-list" aria-label="Short essays">
       {essays.map((essay, i) => (
         <a class="essay-row" href={`/writing/${essay.slug}`}>
@@ -78,6 +94,23 @@ const essays = [
 </BaseLayout>
 
 <style>
+
+  /* "A note before reading" (s91, user's text) — quiet, above the list; follows the essays' language pref */
+  .wd-note { margin: 0 0 48px; }
+  .wd-note-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+  .wd-note-label { font-family: var(--sans); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rose); }
+  .wd-lang { font-family: var(--sans); font-size: 11px; letter-spacing: 0.12em; color: var(--stone); }
+  .wd-lang button { background: none; border: 0; padding: 0 4px; font: inherit; color: var(--stone); cursor: pointer; }
+  .wd-lang button.on { color: var(--rose); text-decoration: underline; text-underline-offset: 4px; }
+  .wd-note-body p {
+    margin: 0 0 0.9em; max-width: 720px;
+    font-family: var(--serif); font-size: clamp(16px, 1.4vw, 18px); line-height: 1.85; color: var(--stone);
+  }
+  .wd-note-body[data-l="zh"] p { font-family: "Songti SC", "STSong", "Noto Serif CJK SC", var(--serif); line-height: 2; }
+  .wd-note [data-l] { display: none; }
+  .wd-note[data-lang="en"] [data-l="en"], .wd-note[data-lang="zh"] [data-l="zh"] { display: block; }
+  .wd-note-label [data-l] { display: none !important; }
+  .wd-note[data-lang="en"] .wd-note-label [data-l="en"], .wd-note[data-lang="zh"] .wd-note-label [data-l="zh"] { display: inline !important; }
   .writing-index {
     max-width: 960px;
     margin: 0 auto;
@@ -209,3 +242,20 @@ const essays = [
     }
   }
 </style>
+
+<script>
+  (function () {
+    const note = document.querySelector('.wd-note');
+    if (!note) return;
+    let lang = 'en';
+    try { lang = localStorage.getItem('sisi-writing-lang') || 'en'; } catch (e) {}
+    const set = (l) => {
+      note.dataset.lang = l;
+      note.querySelectorAll('.wd-lang button').forEach(b => b.classList.toggle('on', b.dataset.set === l));
+      try { localStorage.setItem('sisi-writing-lang', l); } catch (e) {}
+    };
+    note.querySelectorAll('.wd-lang button').forEach(b => b.addEventListener('click', () => set(b.dataset.set)));
+    note.dataset.lang = lang;
+    note.querySelectorAll('.wd-lang button').forEach(b => b.classList.toggle('on', b.dataset.set === lang));
+  })();
+</script>
