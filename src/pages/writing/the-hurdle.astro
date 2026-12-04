@@ -1,0 +1,343 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="那道坎 · The Hurdle" description="A singer, an unfair competition, and the twenty years spent staring at it.">
+  <link slot="head" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
+
+  <script is:inline>
+    (function() {
+      var lang = localStorage.getItem('sisi-writing-lang') || 'zh';
+      document.documentElement.setAttribute('data-lang', lang);
+    })();
+  </script>
+
+  <div class="essay-wrap">
+
+    <nav class="essay-nav">
+      <a href="/writing">← Wandering</a>
+    </nav>
+
+    <header class="essay-header">
+      <h1 class="essay-title">
+        <span class="zh">那道坎</span>
+        <span class="en">The Hurdle</span>
+      </h1>
+      <div class="essay-tools">
+        <div class="essay-meta">
+          <span class="zh">2020年11月27日</span>
+          <span class="en">Nov 27, 2020</span>
+          <span class="dot">·</span>
+          <span class="zh">约 2 分钟</span>
+          <span class="en">2 min read</span>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button class="lang-btn" data-lang="zh">中文</button>
+          <span class="lang-sep">/</span>
+          <button class="lang-btn" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <article class="essay-body">
+
+      <div class="zh">
+        <p>上世纪80年代上海有一个很有名的歌手叫金炜玲，在没有“打榜”的年代她的一盒卡带可以销售80多万盒，戴墨镜的她也能在街上被认出来。</p>
+        <p>1987年，在南斯拉夫国际音乐节中国区比赛中，击败韦唯和毛阿敏成为冠军，原本她应该代表中国去南斯拉夫比赛，可是应歌曲作者谷建芬的要求，希望由自己的学生毛阿敏参赛，换掉了她，没想到毛阿敏在那次比赛中一炮而红。金炜玲从此对圈子产生了深深的怀疑和厌倦，境遇极速滑坡，在几次生活的打击之后“销声匿迹”。身患抑郁症的她天天坐在家中床上，甚至把床都坐出了一个大洞。2013年CCTV12的心理访谈邀请了金炜玲，当心理医生让她想象左手握住自己无法释怀的事，她握住的就是这一段比赛不公的经历。我当时写了一段话，说我并不相信在她象征性地松手要let it go之后会真正恢复。为什么？因为这场比赛是一道坎，但是真正可怕的不是这道坎，而是看着这道坎久久不愿离开的她和已经蹉跎掉的20多年。今天的我会觉得当时自己的文字冷漠和不近人情，但是我的想法没有改变。</p>
+      </div>
+
+      <div class="en">
+        <p>In the 1980s, there was a famous singer in Shanghai named Jin Weiling. In an era before chart-chasing, a single cassette of hers could sell more than 800,000 copies, and even in sunglasses she would be recognised on the street.</p>
+        <p>In 1987, she won the China round of the Yugoslavia International Music Festival, beating Wei Wei and Mao Amin. She was supposed to represent China in Yugoslavia. But the song’s composer, Gu Jianfen, asked for her own student, Mao Amin, to compete instead, and Jin Weiling was replaced. Mao Amin became famous overnight at that festival. From then on, Jin Weiling grew deeply doubtful of, and weary with, the music world. Her fortunes slid fast, and after several blows in life she “disappeared.” Suffering from depression, she sat on her bed at home day after day, until she had worn a large hole into it. In 2013, the CCTV-12 programme <em>Psychological Interview</em> invited her on. When the psychologist asked her to imagine holding, in her left hand, the thing she could not let go of, what she held was that unfair competition. At the time, I wrote that I did not believe she would truly recover after symbolically opening her hand to let it go. Why? Because that competition was a hurdle, but the truly frightening thing was not the hurdle. It was her, staring at that hurdle for so long and unwilling to walk away, and the more than twenty years already wasted. Today I find what I wrote back then cold and unkind. But my view has not changed.</p>
+      </div>
+
+    </article>
+  </div>
+</BaseLayout>
+
+<style>
+  /* Lang visibility — default ZH */
+  .zh { display: block; }
+  .en { display: none; }
+  span.zh { display: inline; }
+  span.en { display: none; }
+
+  :global(html[data-lang="en"]) .zh  { display: none; }
+  :global(html[data-lang="en"]) .en  { display: block; }
+  :global(html[data-lang="en"]) span.zh { display: none; }
+  :global(html[data-lang="en"]) span.en { display: inline; }
+
+  .essay-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 48px clamp(20px, 6vw, 80px) 124px;
+  }
+
+  .essay-nav {
+    margin-bottom: 40px;
+  }
+  .essay-nav a {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--stone);
+    text-decoration: none;
+    transition: color 0.18s;
+  }
+  .essay-nav a:hover { color: var(--ink); }
+
+  .essay-header {
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 48px;
+  }
+  .essay-title {
+    font-family: var(--serif);
+    font-size: clamp(26px, 2.6vw, 32px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--ink);
+    margin: 0 0 14px;
+  }
+  .essay-title span.zh {
+    font-family: "Songti SC", "STSong", "Noto Serif CJK SC", var(--serif);
+    font-weight: 500;
+    font-style: normal;
+    letter-spacing: 0.06em;
+  }
+  .essay-tools {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+  }
+  .essay-meta {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: var(--stone);
+    letter-spacing: 0.06em;
+  }
+  .essay-meta .dot { margin: 0 7px; }
+
+  .lang-toggle {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    font-family: var(--sans);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    color: var(--stone);
+  }
+  .lang-btn {
+    padding: 2px 0;
+    font: inherit;
+    letter-spacing: inherit;
+    border: none;
+    border-bottom: 1px solid transparent;
+    background: transparent;
+    color: var(--stone);
+    cursor: pointer;
+    transition: color 0.18s;
+  }
+  .lang-btn:hover:not(.active) {
+    color: var(--ink);
+  }
+  .lang-btn.active {
+    color: var(--rose);
+    border-bottom-color: var(--rose);
+  }
+
+  .essay-body {
+    margin: 0 auto;
+  }
+  .essay-body p {
+    font-family: var(--serif);
+    font-size: clamp(18px, 1.55vw, 21px);
+    font-weight: 300;
+    line-height: 1.95;
+    color: var(--ink);
+    margin-bottom: 1.45em;
+  }
+
+  .zh p {
+    font-family: "Songti SC", "STSong", "Noto Serif CJK SC", var(--serif);
+    font-weight: 400;
+    font-size: clamp(18px, 1.75vw, 21px);
+    line-height: 2.05;
+    letter-spacing: 0.02em;
+  }
+
+  .essay-quote {
+    margin: 0 0 1.55em 1.35em;
+    padding-left: 1.1em;
+    border-left: 1px solid var(--rule);
+    font-style: italic;
+    color: var(--stone);
+    font-size: clamp(18px, 1.5vw, 21px);
+    font-weight: 300;
+    line-height: 1.85;
+  }
+  .zh .essay-quote {
+    font-family: "Songti SC", "STSong", "Noto Serif CJK SC", var(--serif);
+    font-size: clamp(18px, 1.7vw, 21px);
+    font-style: normal;
+  }
+  .essay-quote--thought {
+    color: var(--ink);
+  }
+  .essay-quote--reveal {
+    margin: 2.2em 0;
+    padding: 0;
+    border-left: none;
+    text-align: center;
+    font-size: clamp(19px, 1.8vw, 22px);
+    font-weight: 500;
+    color: var(--rose);
+    letter-spacing: 0;
+  }
+  .zh .essay-quote--reveal {
+    font-family: 'Ma Shan Zheng', var(--serif);
+    font-size: clamp(21px, 2vw, 24px);
+    letter-spacing: 0.04em;
+  }
+  .essay-question {
+    font-family: var(--serif);
+    font-size: clamp(18px, 1.6vw, 21px);
+    font-weight: 300;
+    font-style: italic;
+    text-align: center;
+    color: var(--stone);
+    margin: 1.8em 0 2em;
+    line-height: 1.7;
+  }
+  .zh .essay-question {
+    font-family: "Songti SC", "STSong", "Noto Serif CJK SC", var(--serif);
+    font-style: normal;
+  }
+
+  .essay-callout {
+    font-family: var(--serif);
+    font-size: clamp(18px, 1.6vw, 21px);
+    font-weight: 400;
+    font-style: italic;
+    text-align: center;
+    color: var(--rose);
+    margin: 2.2em 0;
+    padding: 1.25em 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    line-height: 1.6;
+  }
+  .zh .essay-callout {
+    font-family: 'Ma Shan Zheng', var(--serif);
+    font-size: clamp(20px, 1.9vw, 23px);
+    font-style: normal;
+    letter-spacing: 0.04em;
+  }
+
+  .source-card {
+    display: grid;
+    grid-template-columns: 92px minmax(0, 1fr);
+    gap: 22px;
+    background: rgba(255, 255, 255, 0.36);
+    border: 1px solid var(--rule);
+    border-radius: 0;
+    margin: 0.6em 0 2.8em;
+    padding: 18px;
+    text-align: left;
+  }
+  .source-cover {
+    width: 92px;
+    height: 132px;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .source-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-width: 0;
+  }
+  .source-quote {
+    font-family: 'Cormorant Garamond', Georgia, serif !important;
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(16px, 1.25vw, 18px) !important;
+    line-height: 1.75;
+    color: var(--ink) !important;
+    margin: 0 0 1.2em;
+  }
+  .source-quote::before,
+  .source-quote::after { content: none; }
+  .source-attr {
+    border-top: 1px solid var(--rule);
+    padding-top: 0.85em;
+  }
+  .source-book {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--ink);
+    margin-bottom: 0.3em;
+  }
+  .source-author {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  .source-joe {
+    font-weight: 300;
+    color: var(--stone);
+  }
+  .source-red { color: #CC1818; }
+  .source-mcnally { font-weight: 700; }
+
+  @media (max-width: 760px) {
+    .essay-wrap {
+      padding-top: 36px;
+      padding-bottom: 84px;
+    }
+    .essay-nav {
+      margin-bottom: 34px;
+    }
+    .essay-header {
+      margin-bottom: 36px;
+    }
+    .essay-quote {
+      margin-left: 0.6em;
+    }
+    .source-card {
+      grid-template-columns: 70px minmax(0, 1fr);
+      gap: 15px;
+      padding: 14px;
+    }
+    .source-cover {
+      width: 70px;
+      height: 104px;
+    }
+  }
+</style>
+
+<script>
+  // Init from localStorage (also set in head inline script, this handles the button state)
+  const saved = localStorage.getItem('sisi-writing-lang') || 'zh';
+  document.documentElement.setAttribute('data-lang', saved);
+
+  const btns = document.querySelectorAll<HTMLButtonElement>('.lang-btn');
+  function setLang(lang: string) {
+    document.documentElement.setAttribute('data-lang', lang);
+    localStorage.setItem('sisi-writing-lang', lang);
+    btns.forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
+  }
+
+  // Set initial active state
+  setLang(saved);
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => setLang(btn.dataset.lang!));
+  });
+</script>
