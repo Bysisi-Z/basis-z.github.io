@@ -215,7 +215,7 @@ All 40 real pages checked headless at 375 / 390 (phone) and 768 / 1024 (iPad), p
 ## 6. Pending Work
 
 ### High priority
-- [ ] **MEPS 2024 — committed locally (b3fd39a), NOT pushed: user wants to review first** (s91, 2026-12-01). Preview `/research/meps`, `/research/meps-expenditure`, `/research/meps-drugs` (2024 default, 2023 via picker / `?year=2023`). Open points for the user: (1) backfill AHRQ value labels into 2023 too? (2) HRT page — add 2024 as a 5th year? (3) overview page examples/sample table still 2023. Full notes → `CONTEXT_RESEARCH.md` "MEPS 2024 update". List of the 376 new/re-homed 2024 variables: `_data_sources/meps2024/new_variables_2024.txt`.
+- [ ] **MEPS 2024 — live since 2026-12-04 (pushed at the user's request; commit 50b284b).** Remaining follow-ups (s91): Preview `/research/meps`, `/research/meps-expenditure`, `/research/meps-drugs` (2024 default, 2023 via picker / `?year=2023`). Open points for the user: (1) backfill AHRQ value labels into 2023 too? (2) HRT page — add 2024 as a 5th year? (3) overview page examples/sample table still 2023. Full notes → `CONTEXT_RESEARCH.md` "MEPS 2024 update". List of the 376 new/re-homed 2024 variables: `_data_sources/meps2024/new_variables_2024.txt`.
 - [ ] **Industry Analysis** — new piece: China pharma globalization ("出海") — framework discussion in progress, not yet drafted, see `CONTEXT_CHINA_PHARMA_GLOBAL.md`
 - [ ] **Industry Analysis** — Series 02 content TBD; OGN Sun Pharma draft at `~/SunPharma_OGN_acquisition.html`
 - [ ] **MEPS deep-dive pages** — INSCOV23 (insurance), DLAYCA42 (delayed care), TOTSLF23 (OOP) — stubs in `meps-reports.html`
