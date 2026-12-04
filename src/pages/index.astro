@@ -68,8 +68,6 @@ const modules = [
         <span class="n-sep">·</span>
         <a href="mailto:sisi.zhang.ch@gmail.com" class="n-link">Email</a>
         <span class="n-sep">·</span>
-        <a href="/yarn" class="n-link knit-egg" aria-label="Knitting"><span class="knit-icon" aria-hidden="true"></span></a>
-        <span class="n-sep">·</span>
         <button class="n-link card-trigger" id="nCardBtn"><svg class="card-icon" viewBox="0 0 14 14" fill="none"><path d="M9 1h4v4M13 1L7.5 6.5M6 3H2a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Get QR Code & Share</button>
       </div>
       <p class="n-copy">© {year} · All photographs on this site are the exclusive property of the author. Unauthorized reproduction, redistribution, or commercial use is strictly prohibited.</p>
@@ -229,8 +227,6 @@ const modules = [
         <a href="https://www.linkedin.com/in/sisi-z-9a4a6075/" target="_blank" rel="noopener" class="d-link">LinkedIn</a>
         <span class="d-sep">·</span>
         <a href="mailto:sisi.zhang.ch@gmail.com" class="d-link">Email</a>
-        <span class="d-sep">·</span>
-        <a href="/yarn" class="d-link knit-egg" aria-label="Knitting"><span class="knit-icon" aria-hidden="true"></span></a>
         <span class="d-sep">·</span>
         <button class="d-link card-trigger" id="dCardBtn"><svg class="card-icon" viewBox="0 0 14 14" fill="none"><path d="M9 1h4v4M13 1L7.5 6.5M6 3H2a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Get QR Code & Share</button>
       </div>
@@ -428,8 +424,6 @@ const modules = [
           <a href="https://www.linkedin.com/in/sisi-z-9a4a6075/" target="_blank" rel="noopener" class="n-link">LinkedIn</a>
           <span class="n-sep">·</span>
           <a href="mailto:sisi.zhang.ch@gmail.com" class="n-link">Email</a>
-        <span class="n-sep">·</span>
-        <a href="/yarn" class="n-link knit-egg" aria-label="Knitting"><span class="knit-icon" aria-hidden="true"></span></a>
           <span class="n-sep">·</span>
           <button class="n-link card-trigger" id="mNightCardBtn"><svg class="card-icon" viewBox="0 0 14 14" fill="none"><path d="M9 1h4v4M13 1L7.5 6.5M6 3H2a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Get QR Code & Share</button>
         </div>
@@ -472,8 +466,6 @@ const modules = [
           <a href="https://www.linkedin.com/in/sisi-z-9a4a6075/" target="_blank" rel="noopener" class="d-link">LinkedIn</a>
           <span class="d-sep">·</span>
           <a href="mailto:sisi.zhang.ch@gmail.com" class="d-link">Email</a>
-        <span class="d-sep">·</span>
-        <a href="/yarn" class="d-link knit-egg" aria-label="Knitting"><span class="knit-icon" aria-hidden="true"></span></a>
           <span class="d-sep">·</span>
           <button class="d-link card-trigger" id="mDayCardBtn"><svg class="card-icon" viewBox="0 0 14 14" fill="none"><path d="M9 1h4v4M13 1L7.5 6.5M6 3H2a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Get QR Code & Share</button>
         </div>
@@ -2196,31 +2188,6 @@ const modules = [
 
   .d-sep { color: rgba(255,255,255,0.2); font-size: 9px; }
 
-  /* Knitting easter-egg button: icon only, tinted by the link colour (day/night) via mask */
-  .knit-egg { display: inline-flex; align-items: center; }
-  /* bigger icon, tighter padding so the pill stays close to the text pills' height */
-  .n-contact a.knit-egg,
-  .d-contact a.knit-egg { padding-top: 1px; padding-bottom: 1px; }
-  /* Wobble: like a cat just batted the yarn. Hover on desktop; one wobble ~3s after load on touch screens */
-  @keyframes knit-wobble {
-    0%   { transform: rotate(0); }
-    20%  { transform: rotate(-10deg); }
-    40%  { transform: rotate(8deg); }
-    60%  { transform: rotate(-5deg); }
-    80%  { transform: rotate(2deg); }
-    100% { transform: rotate(0); }
-  }
-  .knit-icon { transform-origin: 50% 85%; }
-  @media (hover: hover) {
-    .knit-egg:hover .knit-icon { animation: knit-wobble 0.7s ease-in-out; }
-  }
-  @media (hover: none) {
-    .knit-icon { animation: knit-wobble 0.7s ease-in-out 3s 1; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .knit-icon, .knit-egg:hover .knit-icon { animation: none; }
-  }
-
   /* Tagline: 2 lines when the glass panel is wide enough, else the original 3 lines.
      The panel (.n-glass/.d-glass) is a size container, so this follows the panel, not the screen. */
   .tag-br3 { display: none; }
@@ -2238,13 +2205,6 @@ const modules = [
     .d-contact .d-sep:has(+ .card-trigger) { display: none; }
     .n-contact .card-trigger, .d-contact .card-trigger { order: 1; }
     .n-contact::after, .d-contact::after { content: ''; flex-basis: 100%; order: 0; }
-  }
-  .knit-icon {
-    display: block;
-    width: 3.6em; height: 1.9em;
-    background-color: currentColor;
-    -webkit-mask: url(/images/knit-mark.png) center / contain no-repeat;
-            mask: url(/images/knit-mark.png) center / contain no-repeat;
   }
 
 
