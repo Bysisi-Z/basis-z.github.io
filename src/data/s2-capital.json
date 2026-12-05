@@ -61,14 +61,14 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 4.596,
       "baseFx": 0.140615,
-      "lastPrice": 4.129,
-      "lastPriceDate": "2026-12-03",
+      "lastPrice": 4.08,
+      "lastPriceDate": "2026-12-04",
       "country": "CN",
       "group": "broad",
       "label": "CSI 300",
       "color": "#2EA36B",
       "currency": "CNY",
-      "lastFx": 0.150137
+      "lastFx": 0.15015
     },
     {
       "ticker": "2828.HK",
@@ -78,14 +78,14 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 94.52,
       "baseFx": 0.12861,
-      "lastPrice": 77.6,
-      "lastPriceDate": "2026-12-03",
+      "lastPrice": 76.6,
+      "lastPriceDate": "2026-12-04",
       "country": "HK",
       "group": "broad",
       "label": "HSCEI",
       "color": "#C7609B",
       "currency": "HKD",
-      "lastFx": 0.127631
+      "lastFx": 0.127647
     },
     {
       "ticker": "XLV",
@@ -126,14 +126,14 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 0.43,
       "baseFx": 0.140615,
-      "lastPrice": 0.382,
-      "lastPriceDate": "2026-12-03",
+      "lastPrice": 0.384,
+      "lastPriceDate": "2026-12-04",
       "country": "CN",
       "group": "sector",
       "label": "CSI 300 Health Care",
       "color": "#2EA36B",
       "currency": "CNY",
-      "lastFx": 0.150137
+      "lastFx": 0.15015
     },
     {
       "ticker": "3069.HK",
@@ -143,14 +143,14 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 17.2,
       "baseFx": 0.12861,
-      "lastPrice": 14.98,
-      "lastPriceDate": "2026-12-03",
+      "lastPrice": 14.71,
+      "lastPriceDate": "2026-12-04",
       "country": "HK",
       "group": "sector",
       "label": "HK Biotech",
       "color": "#C7609B",
       "currency": "HKD",
-      "lastFx": 0.127631
+      "lastFx": 0.127647
     }
   ],
   "trades": [
@@ -5804,12 +5804,12 @@
       "cash": 84455448.35,
       "benchmarks": {
         "SPY": 728.08,
-        "510300.SS": 0.619969,
-        "2828.HK": 9.905407,
+        "510300.SS": 0.612612,
+        "2828.HK": 9.77776,
         "XLV": 185.38,
         "IBB": 228.32,
-        "512010.SS": 0.057357,
-        "3069.HK": 1.912152
+        "512010.SS": 0.057658,
+        "3069.HK": 1.877687
       }
     }
   ],
