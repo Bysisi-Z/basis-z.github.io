@@ -1,6 +1,6 @@
 # Sisi Personal Website — Project Context (主站)
 
-> Last updated: 2026-11-25 (session 91)
+> Last updated: 2026-12-07 (session 92)
 > Stack: Astro 6 + Tailwind CSS 4 (static output)
 > Repo: `Bysisi-Z/basis-z.github.io` (local: `~/Desktop/basis-z.github.io`)
 > Live: [si-lens.me](https://si-lens.me) · Preview: basis-z-github-io.pages.dev
@@ -113,6 +113,11 @@ Protected routes also: `/explorer` (🔒), `/cv` (🔒).
 
 ---
 
+## Session 92 summary (2026-12-07)
+- **Wandering:** preface first sentence → "我长期保持着写作的习惯" / "I have long kept up a habit of writing".
+- **MEPS (user said yes to all 3 open points):** 2023 AHRQ value labels backfilled; HRT page now 2020–2024 (+ classification fixes); overview page moved to 2024 (HC-256), every number re-checked against h256doc. Details → `CONTEXT_RESEARCH.md` "s92 follow-ups".
+- **Paused:** plain-language descriptions for all MEPS explorer variables (see Pending → Medium).
+
 ## Session 91 summary (2026-11-25)
 - **Nature:** Engadin +2 (Val Roseg); Rigi +6; Caumasee −3; Matterhorn −8 (incl. old cover DSC08211 → new cover DSC08221, `coverPosition 50% 40%`; `/trails` marker thumbnail updated too).
 - **Nature lightbox (`GalleryLightbox.astro`):** carousel — 3 slots (prev | current | next) on one `.lb-track`, 32px gap; swipe drags the whole track so the neighbour photo is already beside the current one (no blank gap — user complaint), release > 50px slides it in, otherwise snaps back; slots rotate after the slide lands. Drag-down to close follows the finger. **No fade** anywhere (user). Buttons/arrow keys slide the same way; wraps last ↔ first. Reduced-motion → instant switch.
@@ -215,12 +220,13 @@ All 40 real pages checked headless at 375 / 390 (phone) and 768 / 1024 (iPad), p
 ## 6. Pending Work
 
 ### High priority
-- [ ] **MEPS 2024 — live since 2026-12-04 (pushed at the user's request; commit 50b284b).** Remaining follow-ups (s91): Preview `/research/meps`, `/research/meps-expenditure`, `/research/meps-drugs` (2024 default, 2023 via picker / `?year=2023`). Open points for the user: (1) backfill AHRQ value labels into 2023 too? (2) HRT page — add 2024 as a 5th year? (3) overview page examples/sample table still 2023. Full notes → `CONTEXT_RESEARCH.md` "MEPS 2024 update". List of the 376 new/re-homed 2024 variables: `_data_sources/meps2024/new_variables_2024.txt`.
+- [x] **MEPS 2024** — live 2026-12-04; s92 (2026-12-07): 2023 value labels backfilled, HRT page 2020–2024, overview page moved to 2024 — see `CONTEXT_RESEARCH.md` "s92 follow-ups". Only `/meps-pcsk9-demo.html` still 2023-only.
 - [ ] **Industry Analysis** — new piece: China pharma globalization ("出海") — framework discussion in progress, not yet drafted, see `CONTEXT_CHINA_PHARMA_GLOBAL.md`
 - [ ] **Industry Analysis** — Series 02 content TBD; OGN Sun Pharma draft at `~/SunPharma_OGN_acquisition.html`
 - [ ] **MEPS deep-dive pages** — INSCOV23 (insurance), DLAYCA42 (delayed care), TOTSLF23 (OOP) — stubs in `meps-reports.html`
 
 ### Medium priority
+- [ ] **MEPS explorer plain-language descriptions** (user wants it, paused 2026-12-07): add EN + ZH plain description for every variable (~1,670 stems → ~880 concepts after collapsing round 31/42/53 + month suffixes; 277 expenditure vars rule-based from h256doc Appendix 4 naming key). Codebook (h256cb.pdf) has labels only, no question text — write from official label + h256doc section text + actual values, no added meaning. Plan: description above the original label in detail panel, plain text as list title, searchable.
 - [ ] **A Winter Experiment — revision** (user: "后期再进行修改"): Claude's review (s91) suggested tightening around "wasting time" as the core, compressing the first three reasons, cutting/moving the AI paragraph, and an ending that returns to the opening (mother's line / the lilac ball). Photo placement may also be adjusted. User edits ZH first, then EN is re-synced.
 - [ ] **Writing** — now 2 essays, both standalone `.astro` copies: decide on a shared template / single metadata source, and add previous/next essay links (see `CODEX_WRITING.md` Pending)
 - [ ] **Journey detail pages** — timeline cards link to `#`

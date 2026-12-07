@@ -1,6 +1,6 @@
 {
   "meta": {
-    "source": "MEPS HC-248A + HC-FY, 2020\u20132023",
+    "source": "MEPS Prescribed Medicines + Full-Year Consolidated files, 2020\u20132024",
     "universe": "Female age 45\u201369 in MEPS full-year sample",
     "metric": "Unique patients / total eligible women \u00d7 100%",
     "hrt_filter": "TC1S1_1 = 183 (estrogens) or 185 (progestins); excludes TC 102 (contraceptives) and TC 182 (androgens)",
@@ -568,8 +568,8 @@
         {
           "key": "Vaginal Cream",
           "label": "Vaginal Cream  \u00b7  Estrace / Premarin vag.",
-          "n_patients": 50,
-          "pct": 1.49,
+          "n_patients": 49,
+          "pct": 1.46,
           "is_total": false,
           "level": "method"
         },
@@ -652,6 +652,168 @@
           "label": "Estrogen Only  \u00b7  vaginal estrogen",
           "n_patients": 60,
           "pct": 1.79,
+          "is_total": false,
+          "level": "method"
+        }
+      ]
+    },
+    {
+      "year": 2024,
+      "n_elig": 3313,
+      "n_hrt": 198,
+      "pct_hrt": 5.98,
+      "rows": [
+        {
+          "key": "HRT Total",
+          "label": "HRT Total",
+          "n_patients": 198,
+          "pct": 5.98,
+          "is_total": true,
+          "level": "total"
+        },
+        {
+          "key": "Systemic HRT",
+          "label": "Systemic HRT",
+          "n_patients": 147,
+          "pct": 4.44,
+          "is_total": false,
+          "level": "subtotal"
+        },
+        {
+          "key": "Oral",
+          "label": "Oral  \u00b7  Estradiol / Premarin / Progesterone",
+          "n_patients": 120,
+          "pct": 3.62,
+          "is_total": false,
+          "level": "method"
+        },
+        {
+          "key": "Patch",
+          "label": "Patch  \u00b7  Dotti / Vivelle-Dot / Climara / Lyllana",
+          "n_patients": 50,
+          "pct": 1.51,
+          "is_total": false,
+          "level": "method"
+        },
+        {
+          "key": "Gel / Spray",
+          "label": "Gel / Spray  \u00b7  EstroGel / Evamist",
+          "n_patients": 5,
+          "pct": 0.15,
+          "is_total": false,
+          "level": "method"
+        },
+        {
+          "key": "Compounded Cream",
+          "label": "Compounded Cream  \u00b7  Estradiol / Progesterone",
+          "n_patients": 0,
+          "pct": 0.0,
+          "is_total": false,
+          "level": "method"
+        },
+        {
+          "key": "Injectable",
+          "label": "Injectable  \u00b7  Depo-Estradiol / Estradiol Valerate",
+          "n_patients": 0,
+          "pct": 0.0,
+          "is_total": false,
+          "level": "method"
+        },
+        {
+          "key": "Vaginal / Local",
+          "label": "Vaginal / Local",
+          "n_patients": 65,
+          "pct": 1.96,
+          "is_total": false,
+          "level": "subtotal"
+        },
+        {
+          "key": "Vaginal Cream",
+          "label": "Vaginal Cream  \u00b7  Estrace / Premarin vag.",
+          "n_patients": 52,
+          "pct": 1.57,
+          "is_total": false,
+          "level": "method"
+        },
+        {
+          "key": "Vaginal Tablet",
+          "label": "Vaginal Tablet  \u00b7  Vagifem / Yuvafem",
+          "n_patients": 12,
+          "pct": 0.36,
+          "is_total": false,
+          "level": "method"
+        },
+        {
+          "key": "Vaginal Ring",
+          "label": "Vaginal Ring  \u00b7  Estring",
+          "n_patients": 0,
+          "pct": 0.0,
+          "is_total": false,
+          "level": "method"
+        },
+        {
+          "key": "Vaginal Insert",
+          "label": "Vaginal Insert  \u00b7  Imvexxy / Endometrin",
+          "n_patients": 2,
+          "pct": 0.06,
+          "is_total": false,
+          "level": "method"
+        }
+      ],
+      "mol_rows": [
+        {
+          "key": "HRT Total",
+          "label": "HRT Total",
+          "n_patients": 198,
+          "pct": 5.98,
+          "is_total": true,
+          "level": "total"
+        },
+        {
+          "key": "Systemic HRT",
+          "label": "Systemic HRT",
+          "n_patients": 147,
+          "pct": 4.44,
+          "is_total": false,
+          "level": "subtotal"
+        },
+        {
+          "key": "Sys: Estrogen Only",
+          "label": "Estrogen Only  \u00b7  E2 or CEE, no progestogen",
+          "n_patients": 71,
+          "pct": 2.14,
+          "is_total": false,
+          "level": "method"
+        },
+        {
+          "key": "Sys: Combo",
+          "label": "Combo  \u00b7  Estrogen + Progestogen",
+          "n_patients": 40,
+          "pct": 1.21,
+          "is_total": false,
+          "level": "method"
+        },
+        {
+          "key": "Sys: Progestogen Only",
+          "label": "Progestogen Only  \u00b7  no estrogen",
+          "n_patients": 36,
+          "pct": 1.09,
+          "is_total": false,
+          "level": "method"
+        },
+        {
+          "key": "Vaginal / Local",
+          "label": "Vaginal / Local",
+          "n_patients": 65,
+          "pct": 1.96,
+          "is_total": false,
+          "level": "subtotal"
+        },
+        {
+          "key": "Loc: Estrogen Only",
+          "label": "Estrogen Only  \u00b7  vaginal estrogen",
+          "n_patients": 65,
+          "pct": 1.96,
           "is_total": false,
           "level": "method"
         }

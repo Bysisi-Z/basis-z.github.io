@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>HRT Method Usage — Female 45–69 · MEPS 2020–2023</title>
+<title>HRT Method Usage — Female 45–69 · MEPS 2020–2024</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +34,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:3
 /* ── Matrix grid ─────────────────────────────────────────────────────── */
 .matrix{
   display:grid;
-  grid-template-columns:230px repeat(4,1fr);
+  grid-template-columns:230px repeat(5,1fr);
 }
 
 /* ── Header row ─────────────────────────────────────────────────────── */
@@ -176,7 +176,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:3
 .ptbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-bottom:28px}
 .ptbl{width:100%;border-collapse:collapse;table-layout:fixed}
 .ptbl colgroup col:first-child{width:220px}
-.ptbl colgroup col:not(:first-child){width:calc((100% - 220px)/4)}
+.ptbl colgroup col:not(:first-child){width:calc((100% - 220px)/5)}
 .ptbl thead th{padding:8px 10px;font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--stone);border-bottom:2px solid var(--rule);text-align:left;white-space:nowrap}
 .ptbl thead th.yr-hd{text-align:center}
 .ptbl td.prod-cell{padding:11px 10px 11px 0;vertical-align:top;border-bottom:1px solid var(--rule)}
@@ -206,7 +206,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:3
 .prod-note strong{color:var(--ink);font-weight:400}
 /* phones: matrix scrolls sideways instead of widening the page */
 @media(max-width:640px){
-  .matrix{grid-template-columns:120px repeat(4,minmax(78px,1fr));overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .matrix{grid-template-columns:120px repeat(5,minmax(78px,1fr));overflow-x:auto;-webkit-overflow-scrolling:touch}
   .label-cell{font-size:11px;padding-right:8px}
   .axis-ticks .tick{display:none}
 }
@@ -217,7 +217,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:3
 
   <a class="back-link" href="/meps-reports.html">← MEPS Reports</a>
 
-  <div class="eyebrow">MEPS HC-248A + HC-FY · 2020–2023</div>
+  <div class="eyebrow">MEPS Prescribed Medicines + Full-Year Consolidated · 2020–2024</div>
   <h1 class="page-title">HRT Method Usage — <em>Female 45–69</em></h1>
   <p class="page-deck">
     Percentage of eligible women aged 45–69 filling ≥1 menopause HRT prescription, by delivery method.
@@ -237,7 +237,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:3
     <strong>Vaginal / Local</strong> = ESTRADIOL TOPICAL (any form) + CONJUGATED ESTROGENS TOPICAL (Premarin vaginal cream) + PROGESTERONE vaginal insert (Endometrin) — low systemic absorption, indicated for genitourinary syndrome of menopause (GSM).<br><br>
     <strong>* Progestogen-only (gray bars, systemic section):</strong> Micronized progesterone has no standalone FDA-approved menopause indication; it is approved only as the progestin component of combined estrogen + progestogen HRT for endometrial protection. Patients appearing in MEPS with systemic progestogen fills but no estrogen fills may be (1) using compounded bioidentical estrogen not captured in MEPS (no standard NDC), or (2) using progesterone for perimenopause-related indications such as abnormal uterine bleeding. These patients are retained in HRT Total with this caveat.<br><br>
     <strong>Local / Vaginal section — Estrogen Only only:</strong> Local vaginal estrogens (Estrace cream, Vagifem, Estring, Imvexxy) have minimal systemic absorption and do not meaningfully stimulate the endometrium. Progestogen co-administration is therefore not indicated for local-only therapy, and Combo / Progestogen-only categories are not shown for the local section.<br><br>
-    <strong>Sample size:</strong> 2020: 4,854 eligible · 2021: 5,109 · 2022: 4,095 · 2023: 3,350. Compounded bioidentical HRT (no standard NDC) and pellet therapy are not captured — true prevalence is higher than shown.
+    <strong>Sample size:</strong> 2020: 4,854 eligible · 2021: 5,109 · 2022: 4,095 · 2023: 3,350 · 2024: 3,313. Files: 2020 HC-220A + HC-224 · 2021 HC-229A + HC-233 · 2022 HC-239A + HC-243 · 2023 HC-248A + HC-251 · 2024 HC-254A + HC-256. Compounded bioidentical HRT (no standard NDC) and pellet therapy are not captured — true prevalence is higher than shown.
   </div>
 
   <!-- ── Product frequency section ─────────────────────────────────── -->
@@ -249,12 +249,12 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:3
     </p>
 
     <div class="prod-insight">
-      <div class="prod-insight-head">Key observations · 2020 → 2023</div>
+      <div class="prod-insight-head">Key observations · 2020 → 2024</div>
       <div class="prod-insight-list">
-        <div class="prod-insight-item">Generic E2 Oral + Generic Progesterone most frequent every year<span><br>together ~55–60% of all HRT patients; standard body-identical regimen</span></div>
-        <div class="prod-insight-item">Premarin disappeared after 2020<span><br>21 patients in 2020 → zero in 2021–2023; post-WHI shift away from conjugated equine estrogens</span></div>
-        <div class="prod-insight-item">Generic E2 Vaginal Cream climbing steadily<span><br>26 pts (2020) → 46 pts (2023), now #3–4; growing preference for low-dose local therapy</span></div>
-        <div class="prod-insight-item">Generic Progesterone overtook E2 Oral in 2023<span><br>65 vs 49 patients — partly reflects women pairing P with transdermal E2 rather than oral</span></div>
+        <div class="prod-insight-item">Generic E2 Oral + Generic Progesterone are the top two every year<span><br>their patient counts add up to 59–67% of all HRT patients each year (a woman using both is counted in each row)</span></div>
+        <div class="prod-insight-item">Premarin disappeared after 2020<span><br>21 patients in 2020 → zero in 2021–2024</span></div>
+        <div class="prod-insight-item">Generic E2 Vaginal Cream: 26 → 44 patients, 2020 → 2024<span><br>26 pts (2020) → 21 (2021) → 35 (2022) → 46 (2023) → 44 (2024); ranked #3–4 since 2021</span></div>
+        <div class="prod-insight-item">Generic Progesterone ahead of E2 Oral since 2023<span><br>65 vs 49 patients (2023) · 77 vs 55 (2024)</span></div>
       </div>
     </div>
 
@@ -267,7 +267,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:3
 
     <div class="ptbl-wrap">
       <table class="ptbl">
-        <colgroup><col><col><col><col><col></colgroup>
+        <colgroup><col><col><col><col><col><col></colgroup>
         <thead>
           <tr>
             <th>Product</th>
@@ -275,6 +275,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:3
             <th class="yr-hd">2021</th>
             <th class="yr-hd">2022</th>
             <th class="yr-hd">2023</th>
+            <th class="yr-hd">2024</th>
           </tr>
         </thead>
         <tbody id="prodTbody"></tbody>
@@ -284,8 +285,8 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:3
     <div class="prod-note">
       <strong>Patient counts overlap across rows.</strong>
       A patient on combination E+P therapy is counted once in the estrogen row and once in the progesterone row.
-      True combo patients (E and P fills in the same year) number 25–33 per year; the remainder are E-only or P-only within MEPS records.
-      P-only patients (21–35/year) likely include women whose estrogen is compounded and absent from MEPS — not directly verifiable from the data.
+      True combo patients (systemic E and P fills in the same year) number 20–40 per year; the remainder are E-only or P-only within MEPS records.
+      P-only patients (22–39/year) likely include women whose estrogen is compounded and absent from MEPS — not directly verifiable from the data.
       Compounded HRT and pellet therapy lack standard NDC codes and are not captured.
     </div>
   </div>

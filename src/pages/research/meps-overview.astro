@@ -20,7 +20,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
           <span class="lang-en">US MEPS Survey — <em>Survey Overview</em></span>
           <span class="lang-zh">美国 MEPS 调查 — <em>概览</em></span>
         </h1>
-        <span class="ov-badge">HC-251 · 2023</span>
+        <span class="ov-badge">HC-256 · 2024</span>
       </div>
     </div>
 
@@ -49,20 +49,20 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         this person's doctor visits. Since the facts collected are inherently person-specific, AHRQ builds the
         Consolidated PUF with one row per person, not one per household — a 4-person household contributes 4
         person-records, all from the same interview. Household/family ID variables (<code>DUID</code>,
-        <code>FAMID23</code>, <code>RUSIZE23</code>, etc.) are still on the file, so you can roll person-records
+        <code>FAMID24</code>, <code>RUSIZE24</code>, etc.) are still on the file, so you can roll person-records
         back up to the family level if you need to.
       </p>
-      <p class="citation">Source: AHRQ, <em>2023 MEPS HC-251 Full-Year Consolidated File</em> documentation, §B 1.0
-        ("All data for a sampled household are reported by a single household respondent... Data can be analyzed at
-        the person, the family, or the event level," p. B-1).
-        <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h251/h251doc.pdf" target="_blank" rel="noopener">h251doc.pdf →</a>
+      <p class="citation">Source: AHRQ, <em>2024 MEPS HC-256 Full-Year Consolidated File</em> documentation, §B 1.0
+        ("A single household respondent reports data for a sampled household... Data can be analyzed at the person,
+        family, or event level," p. B-1).
+        <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h256/h256doc.pdf" target="_blank" rel="noopener">h256doc.pdf →</a>
       </p>
       <p>
         This explorer covers the <strong>2024 Full-Year Consolidated File (HC-256)</strong> — one person per
         record, <strong>18,867</strong> inscope respondents — and keeps the <strong>2023 file (HC-251)</strong>,
         <strong>18,640</strong> respondents, one click away. Variables span demographics, income, health status,
         employment, insurance, and health care utilization/expenditure; 2024 adds three new supplements (cancer
-        survivorship, preventive care &amp; lifestyle, health experience &amp; caregiving). The panel examples below use 2023.
+        survivorship, preventive care &amp; lifestyle, health experience &amp; caregiving). The panel examples below use 2024.
       </p>
     </div>
     <div class="prose lang-zh">
@@ -82,19 +82,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         目的是借此触达具体的人——但那位家庭受访者接下来要<em>逐个回答家里每一个成员</em>的具体情况：这个人的
         年龄、这个人的保险、这个人的就医记录。因为采集到的事实天然就是"某个具体人"的事实，所以 AHRQ 最终建的
         合并文件是一人一条记录，不是一户一条记录——一户4口之家会在文件里产生4条人物记录，全部来自同一次访谈。
-        文件里仍然保留了家庭/户的标识变量（<code>DUID</code>、<code>FAMID23</code>、<code>RUSIZE23</code> 等），
+        文件里仍然保留了家庭/户的标识变量（<code>DUID</code>、<code>FAMID24</code>、<code>RUSIZE24</code> 等），
         所以有需要的话依然可以把人物记录重新汇总回家庭层面。
       </p>
-      <p class="citation">资料来源：AHRQ《2023年 MEPS HC-251 年度合并文件》官方文档 §B 1.0
-        （"All data for a sampled household are reported by a single household respondent... Data can be analyzed
-        at the person, the family, or the event level."，第 B-1 页）。
-        <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h251/h251doc.pdf" target="_blank" rel="noopener">h251doc.pdf →</a>
+      <p class="citation">资料来源：AHRQ《2024年 MEPS HC-256 年度合并文件》官方文档 §B 1.0
+        （"A single household respondent reports data for a sampled household... Data can be analyzed at the
+        person, family, or event level."，第 B-1 页）。
+        <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h256/h256doc.pdf" target="_blank" rel="noopener">h256doc.pdf →</a>
       </p>
       <p>
         本探索工具覆盖的是<strong>2024年度完整合并文件（Full-Year Consolidated File，HC-256）</strong>——每条记录
         对应一个人，共 <strong>18,867</strong> 名符合调查范围的受访者；同时保留<strong>2023年文件（HC-251）</strong>，
         共 <strong>18,640</strong> 名受访者，可一键切换。变量涵盖人口特征、收入、健康状况、就业、保险以及医疗使用/支出等方面；
-        2024年新增三个专项问卷（癌症幸存者、预防保健与生活方式、健康体验与照护）。下文的批次示例以2023年为例。
+        2024年新增三个专项问卷（癌症幸存者、预防保健与生活方式、健康体验与照护）。下文的批次示例以2024年为例。
       </p>
     </div>
 
@@ -105,44 +105,42 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       <p>
         Each year AHRQ recruits a new <strong>Panel</strong> — a fresh cohort of households, drawn as a subsample
         of households that answered the prior year's National Health Interview Survey (NHIS). For the two panels
-        behind this file, Panel 27 sampled <strong>9,700</strong> households (from the 2021 NHIS) and Panel 28
-        sampled <strong>9,800</strong> households (from the 2022 NHIS). Every household in a panel is then
-        interviewed <strong>5 times ("Rounds")</strong> about 5 months apart, covering roughly 2.5 calendar years
-        total, so each panel's data collection straddles two calendar years.
+        behind this file, Panel 28 sampled <strong>9,800</strong> households (from the 2022 NHIS) and Panel 29
+        sampled <strong>10,424</strong> households (from the 2023 NHIS). Every household in a panel is then
+        interviewed <strong>5 times ("Rounds")</strong>, and the five rounds span 2 full calendar years.
       </p>
       <p>
         Because a new panel starts every year while the previous one is still mid-way through its 5 rounds,
         <strong>two panels are always running at once</strong>, offset by about a year. Any single calendar year's
-        data — like 2023 — is stitched together from the <em>second half</em> of one panel and the
-        <em>first half</em> of the next. §04 below walks through exactly how those ~19,500 sampled households turn
-        into this file's 18,463 final person-records.
+        data — like 2024 — is stitched together from the <em>second half</em> of one panel and the
+        <em>first half</em> of the next. §04 below walks through exactly how those ~20,200 sampled households turn
+        into this file's 18,683 final person-records.
       </p>
-      <p class="citation">Source: <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h251/h251doc.pdf" target="_blank" rel="noopener">h251doc.pdf</a> §3.1.1, "Panel 27/28 Household Sample Size."</p>
+      <p class="citation">Source: <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h256/h256doc.pdf" target="_blank" rel="noopener">h256doc.pdf</a> §B 1.0 (p. B-1) and §3.1.1, "Panel 28 / Panel 29 Household Sample Size."</p>
     </div>
     <div class="prose lang-zh">
       <p>
         AHRQ 每年都会招募一个新的 <strong>Panel（批次）</strong>——从上一年参加过全国健康访谈调查（NHIS）的家庭中
-        抽取子样本组成。本文件背后的两个批次里，Panel 27 从2021年 NHIS 中抽了 <strong>9,700</strong> 户，Panel 28
-        从2022年 NHIS 中抽了 <strong>9,800</strong> 户。批次内的每户家庭之后会被访谈<strong>5次（称为
-        "Round/轮次"）</strong>，每次间隔约5个月，整个过程跨度约2.5个日历年，所以每个批次的数据采集都会横跨两个
-        日历年。
+        抽取子样本组成。本文件背后的两个批次里，Panel 28 从2022年 NHIS 中抽了 <strong>9,800</strong> 户，Panel 29
+        从2023年 NHIS 中抽了 <strong>10,424</strong> 户。批次内的每户家庭之后会被访谈<strong>5次（称为
+        "Round/轮次"）</strong>，5轮访谈覆盖完整的2个日历年。
       </p>
       <p>
         由于新批次每年都会启动，而上一个批次的5轮访谈还没走完，所以<strong>任何时候都同时有两个批次在进行</strong>，
-        彼此错开大约一年。任何单一日历年的数据——比如2023年——都是由一个批次的<em>后半段</em>和下一个批次的
-        <em>前半段</em>拼接而成的。这约19,500户抽样家庭具体是怎么变成本文件最终18,463条人物记录的，见下面第04节。
+        彼此错开大约一年。任何单一日历年的数据——比如2024年——都是由一个批次的<em>后半段</em>和下一个批次的
+        <em>前半段</em>拼接而成的。这约20,200户抽样家庭具体是怎么变成本文件最终18,683条人物记录的，见下面第04节。
       </p>
-      <p class="citation">资料来源：<a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h251/h251doc.pdf" target="_blank" rel="noopener">h251doc.pdf</a> §3.1.1，"Panel 27/28 Household Sample Size"。</p>
+      <p class="citation">资料来源：<a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h256/h256doc.pdf" target="_blank" rel="noopener">h256doc.pdf</a> §B 1.0（第 B-1 页）及 §3.1.1，"Panel 28 / Panel 29 Household Sample Size"。</p>
     </div>
 
     <div class="timeline-card">
-      <div class="timeline-caption lang-en">2023 data = Panel 27's later rounds + Panel 28's earlier rounds — the same 3 time slots, from two different panels</div>
-      <div class="timeline-caption lang-zh">2023年数据 = Panel 27 的后几轮 + Panel 28 的前几轮 —— 来自两个不同批次的同一组时间段</div>
+      <div class="timeline-caption lang-en">2024 data = Panel 28's later rounds + Panel 29's earlier rounds — the same 3 time slots, from two different panels</div>
+      <div class="timeline-caption lang-zh">2024年数据 = Panel 28 的后几轮 + Panel 29 的前几轮 —— 来自两个不同批次的同一组时间段</div>
       <div class="timeline">
         <div class="tl-row">
           <div class="tl-label">
-            <span class="lang-en">Panel 27 <span class="tl-sub">(started 2022)</span></span>
-            <span class="lang-zh">Panel 27 <span class="tl-sub">（2022年启动）</span></span>
+            <span class="lang-en">Panel 28 <span class="tl-sub">(started 2023)</span></span>
+            <span class="lang-zh">Panel 28 <span class="tl-sub">（2023年启动）</span></span>
           </div>
           <div class="tl-track tl-track-5">
             <div class="tl-bar tl-gray">R1</div>
@@ -154,8 +152,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
         </div>
         <div class="tl-row">
           <div class="tl-label">
-            <span class="lang-en">Panel 28 <span class="tl-sub">(started 2023)</span></span>
-            <span class="lang-zh">Panel 28 <span class="tl-sub">（2023年启动）</span></span>
+            <span class="lang-en">Panel 29 <span class="tl-sub">(started 2024)</span></span>
+            <span class="lang-zh">Panel 29 <span class="tl-sub">（2024年启动）</span></span>
           </div>
           <div class="tl-track tl-track-5">
             <div class="tl-bar tl-empty"></div>
@@ -178,38 +176,40 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
       </div>
       <div class="timeline-legend">
         <span class="tl-dot tl-2023-dot"></span>
-        <span class="lang-en">Rounds contributing to the 2023 Consolidated file (HC-251) used in this explorer</span>
-        <span class="lang-zh">对本探索工具所用2023年合并文件（HC-251）有贡献的轮次</span>
+        <span class="lang-en">Rounds contributing to the 2024 Consolidated file (HC-256) used in this explorer</span>
+        <span class="lang-zh">对本探索工具所用2024年合并文件（HC-256）有贡献的轮次</span>
       </div>
-      <div class="timeline-note lang-en">Simplified — slots are sequential ~5-month interview waves, not drawn to exact calendar scale.</div>
-      <div class="timeline-note lang-zh">示意简化图——各格代表约5个月一次的访谈波次，未按精确日历比例绘制。</div>
+      <div class="timeline-note lang-en">Simplified — slots are the sequential interview rounds, not drawn to exact calendar scale.</div>
+      <div class="timeline-note lang-zh">示意简化图——各格代表依次进行的访谈轮次，未按精确日历比例绘制。</div>
     </div>
 
     <div class="prose lang-en">
       <p>
         This is what the "R3/1", "R4/2", "R5/3" notation and variable suffixes like
-        <code>REFPRS31</code> encode: the first digit is Panel 27's round number, the second is Panel 28's round number
-        for that <em>same time window</em> — Round 3 of Panel 27 and Round 1 of Panel 28 happened concurrently, so
+        <code>REFPRS31</code> encode: the first digit is Panel 28's round number, the second is Panel 29's round number
+        for that <em>same time window</em> — Round 3 of Panel 28 and Round 1 of Panel 29 happened concurrently, so
         they're referred to together as "R3/1" (variable suffix <code>31</code>). Likewise R4/2 → <code>42</code>,
-        R5/3 → <code>53</code>. A variable ending in plain <code>23</code> (no round pairing) means "status as of
-        December 31, 2023," combining whichever round's data applies for that person.
+        R5/3 → <code>53</code>. A variable ending in plain <code>24</code> (no round pairing) means "status as of
+        December 31, 2024 (or the last round in which they were in the survey)."
       </p>
-      <p class="citation">Source: AHRQ, <em>2023 MEPS HC-251 Full-Year Consolidated File</em> documentation, §B/C
-        1.0–2.4 and the "MEPS Panel Design: Data Reference Periods" chart (p. C-2).
-        <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h251/h251doc.pdf" target="_blank" rel="noopener">h251doc.pdf →</a>
+      <p class="citation">Source: AHRQ, <em>2024 MEPS HC-256 Full-Year Consolidated File</em> documentation, §C 2.0
+        (Rounds 3, 4, 5 of Panel 28 and Rounds 1, 2, 3 of Panel 29, p. C-2), Figure 1 "MEPS Panel Design: Data
+        Reference Periods" (p. C-2), and "Reference Person Identifiers" (REFPRS31/42/53/24, p. C-10).
+        <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h256/h256doc.pdf" target="_blank" rel="noopener">h256doc.pdf →</a>
       </p>
     </div>
     <div class="prose lang-zh">
       <p>
         "R3/1"、"R4/2"、"R5/3" 这种记号，以及像 <code>REFPRS31</code> 这样的变量后缀，编码规则如下：第一位数字是
-        Panel 27 的轮次号，第二位是<em>同一时间窗口</em>里 Panel 28 的轮次号——Panel 27 的第3轮和 Panel 28 的第1轮
+        Panel 28 的轮次号，第二位是<em>同一时间窗口</em>里 Panel 29 的轮次号——Panel 28 的第3轮和 Panel 29 的第1轮
         是同时进行的，所以合称 "R3/1"（变量后缀 <code>31</code>）。同理 R4/2 → <code>42</code>，R5/3 →
-        <code>53</code>。如果变量结尾是单纯的 <code>23</code>（没有轮次配对），代表"截至2023年12月31日的状态"，
-        具体取哪一轮的数据取决于这个人当时所处的轮次。
+        <code>53</code>。如果变量结尾是单纯的 <code>24</code>（没有轮次配对），代表"截至2024年12月31日的状态"
+        （如果这个人更早退出了调查，则是其最后一轮的状态）。
       </p>
-      <p class="citation">资料来源：AHRQ《2023年 MEPS HC-251 年度合并文件》官方文档 §B/C 1.0–2.4，及
-        "MEPS Panel Design: Data Reference Periods" 图表（第 C-2 页）。
-        <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h251/h251doc.pdf" target="_blank" rel="noopener">h251doc.pdf →</a>
+      <p class="citation">资料来源：AHRQ《2024年 MEPS HC-256 年度合并文件》官方文档 §C 2.0（Panel 28 第3–5轮与
+        Panel 29 第1–3轮，第 C-2 页）、Figure 1 "MEPS Panel Design: Data Reference Periods"（第 C-2 页），及
+        "Reference Person Identifiers"（REFPRS31/42/53/24，第 C-10 页）。
+        <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h256/h256doc.pdf" target="_blank" rel="noopener">h256doc.pdf →</a>
       </p>
     </div>
 
@@ -218,34 +218,33 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <div class="sec-label lang-zh">03 · 数据是怎么采集的</div>
     <div class="prose lang-en">
       <p>
-        Each household has <strong>one respondent</strong> — usually the person most knowledgeable about the
-        family's health and health care — who answers for everyone in the household across all 5 rounds, via
-        computer-assisted personal interviewing (CAPI). AHRQ distinguishes a few respondent roles that show up
-        repeatedly in the "Survey Administration" variables:
+        Each household has <strong>one respondent</strong>, who reports the data for everyone in the household.
+        Interviews use computer-assisted personal interviewing (CAPI) or computer-assisted video interviewing
+        (CAVI). AHRQ distinguishes a few respondent roles that show up repeatedly in the "Survey Administration"
+        variables:
       </p>
     </div>
     <div class="prose lang-zh">
       <p>
-        每户家庭都有一位<strong>受访者（respondent）</strong>——通常是家里对健康和医疗情况最了解的人——在全部5轮
-        访谈中代表全家作答，访谈方式是计算机辅助面对面访谈（CAPI）。AHRQ 在 "Survey Administration" 这组变量里
-        反复区分了几种受访者角色：
+        每户家庭都有一位<strong>受访者（respondent）</strong>，由他/她代表全家报告数据。访谈方式是计算机辅助面对面
+        访谈（CAPI）或计算机辅助视频访谈（CAVI）。AHRQ 在 "Survey Administration" 这组变量里反复区分了几种受访者角色：
       </p>
     </div>
     <div class="glossary-grid lang-en">
-      <div class="glossary-item"><span class="glossary-term">Reference person</span><span class="glossary-desc">The household member 16+ who owns or rents the home — the anchor identity for the household, not necessarily who answered the interview.</span></div>
-      <div class="glossary-item"><span class="glossary-term">Respondent</span><span class="glossary-desc">Whoever actually answered the interview questions for the household that round. Usually one consistent person, but can change.</span></div>
-      <div class="glossary-item"><span class="glossary-term">Proxy</span><span class="glossary-desc">A non-household-member who answered on the household's behalf (e.g. a caregiver), when no household member could.</span></div>
+      <div class="glossary-item"><span class="glossary-term">Reference person</span><span class="glossary-desc">In general, the household member aged 16 or older who owns or rents the home — not necessarily who answered the interview.</span></div>
+      <div class="glossary-item"><span class="glossary-term">Respondent</span><span class="glossary-desc">The person who answered the interview questions for the RU. Only one respondent is recorded per RU per round; if the interview took more than one session, only the first respondent is recorded.</span></div>
+      <div class="glossary-item"><span class="glossary-term">Proxy</span><span class="glossary-desc">A respondent who is not a member of the RU. AHRQ records two respondent types: an RU member or a non-RU-member proxy.</span></div>
       <div class="glossary-item"><span class="glossary-term">RU (Reporting Unit)</span><span class="glossary-desc">MEPS's operational grouping of people related by blood/marriage/adoption living together — the unit that gets interviewed, not always the same as "family" for analysis.</span></div>
       <div class="glossary-item"><span class="glossary-term">In scope</span><span class="glossary-desc">A person counts toward national estimates only while they're part of the U.S. civilian noninstitutionalized population — someone who enters an institution, joins the military, or dies mid-year is only "in scope" for part of the year.</span></div>
-      <div class="glossary-item"><span class="glossary-term">Variable name suffix "23"</span><span class="glossary-desc">Status "as of December 31, 2023" — built from whichever round's data applies, not a 6th round of its own.</span></div>
+      <div class="glossary-item"><span class="glossary-term">Variable name suffix "24"</span><span class="glossary-desc">Status "as of December 31, 2024" (or the last round the person was in the survey) — not a 6th round of its own.</span></div>
     </div>
     <div class="glossary-grid lang-zh">
-      <div class="glossary-item"><span class="glossary-term">Reference person（户主/参照人）</span><span class="glossary-desc">家庭中16岁及以上、拥有或租住这套住房的成员——是这户家庭的身份"锚点"，不一定是实际回答访谈的人。</span></div>
-      <div class="glossary-item"><span class="glossary-term">Respondent（受访者）</span><span class="glossary-desc">该轮访谈中实际回答问题的人。通常各轮保持同一个人，但也可能变化。</span></div>
-      <div class="glossary-item"><span class="glossary-term">Proxy（代答人）</span><span class="glossary-desc">当家庭内没有人能够作答时，代为回答的非家庭成员（比如护理人员）。</span></div>
+      <div class="glossary-item"><span class="glossary-term">Reference person（户主/参照人）</span><span class="glossary-desc">一般指家庭中16岁及以上、拥有或租住这套住房的成员——不一定是实际回答访谈的人。</span></div>
+      <div class="glossary-item"><span class="glossary-term">Respondent（受访者）</span><span class="glossary-desc">代表该 RU 回答访谈问题的人。每个 RU 每轮只记录一位受访者；如果访谈分几次完成，只记录第一次的受访者。</span></div>
+      <div class="glossary-item"><span class="glossary-term">Proxy（代答人）</span><span class="glossary-desc">不属于该 RU 成员的受访者。AHRQ 记录两类受访者：RU 成员本人，或非 RU 成员的代答人。</span></div>
       <div class="glossary-item"><span class="glossary-term">RU（申报单位）</span><span class="glossary-desc">MEPS 用来做访谈操作的分组单位，指因血缘/婚姻/收养关系而同住的一群人——是被访谈的单位，分析时的"家庭（family）"概念不一定和它完全一致。</span></div>
       <div class="glossary-item"><span class="glossary-term">In scope（调查范围内）</span><span class="glossary-desc">只有当一个人属于"美国非机构化平民人口"时，才会被计入全国估计——如果某人在年中住进机构、参军或去世，他就只在部分时间段内"在调查范围内"。</span></div>
-      <div class="glossary-item"><span class="glossary-term">变量后缀 "23"</span><span class="glossary-desc">"截至2023年12月31日"的状态——由适用的那一轮数据构建而成，并不是单独的"第6轮"。</span></div>
+      <div class="glossary-item"><span class="glossary-term">变量后缀 "24"</span><span class="glossary-desc">"截至2024年12月31日"的状态（如果这个人更早退出调查，则是其最后一轮的状态）——并不是单独的"第6轮"。</span></div>
     </div>
 
     <!-- 4. Sample size & weighting -->
@@ -254,121 +253,128 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
     <div class="prose lang-en">
       <p>
         Combining two panels means combining two separate response funnels — households sampled, then whittled
-        down round by round as some don't respond. AHRQ's Table 19 gives the exact 2023 numbers:
+        down round by round as some don't respond. AHRQ's Table 21 gives the exact 2024 numbers:
       </p>
     </div>
     <div class="prose lang-zh">
       <p>
         合并两个批次，意味着要合并两条各自独立的应答漏斗——先抽样出户数，再逐轮因为无应答而递减。AHRQ 官方
-        Table 19 给出了2023年的精确数字：
+        Table 21 给出了2024年的精确数字：
       </p>
     </div>
 
     <div class="funnel-table lang-en">
-      <div class="funnel-row funnel-head"><span>Stage</span><span>Panel 27</span><span>Panel 28</span></div>
-      <div class="funnel-row"><span>Sampled from NHIS</span><span>9,700</span><span>9,800</span></div>
-      <div class="funnel-row"><span>Fielded for MEPS</span><span>9,694</span><span>9,774</span></div>
-      <div class="funnel-row"><span>Round 1 completed</span><span>6,158</span><span>6,527</span></div>
-      <div class="funnel-row"><span>Round 2 completed</span><span>5,368</span><span>5,766</span></div>
-      <div class="funnel-row"><span>Round 3 completed</span><span>4,818</span><span>5,143 <em>(final round needed)</em></span></div>
-      <div class="funnel-row"><span>Round 4 completed</span><span>4,509</span><span>—</span></div>
-      <div class="funnel-row funnel-final"><span>Round 5 completed <em>(final round needed)</em></span><span>4,262</span><span>—</span></div>
+      <div class="funnel-row funnel-head"><span>Stage</span><span>Panel 28</span><span>Panel 29</span></div>
+      <div class="funnel-row"><span>Sampled from NHIS</span><span>9,800</span><span>10,424</span></div>
+      <div class="funnel-row"><span>Fielded for MEPS</span><span>9,774</span><span>10,402</span></div>
+      <div class="funnel-row"><span>Round 1 completed</span><span>6,527</span><span>6,537</span></div>
+      <div class="funnel-row"><span>Round 2 completed</span><span>5,766</span><span>5,674</span></div>
+      <div class="funnel-row"><span>Round 3 completed</span><span>5,143</span><span>4,894 <em>(final round needed)</em></span></div>
+      <div class="funnel-row"><span>Round 4 completed</span><span>4,812</span><span>—</span></div>
+      <div class="funnel-row funnel-final"><span>Round 5 completed <em>(final round needed)</em></span><span>4,582</span><span>—</span></div>
     </div>
     <div class="funnel-table lang-zh">
-      <div class="funnel-row funnel-head"><span>阶段</span><span>Panel 27</span><span>Panel 28</span></div>
-      <div class="funnel-row"><span>NHIS 抽样户数</span><span>9,700</span><span>9,800</span></div>
-      <div class="funnel-row"><span>实际投入 MEPS 户数</span><span>9,694</span><span>9,774</span></div>
-      <div class="funnel-row"><span>第1轮完成</span><span>6,158</span><span>6,527</span></div>
-      <div class="funnel-row"><span>第2轮完成</span><span>5,368</span><span>5,766</span></div>
-      <div class="funnel-row"><span>第3轮完成</span><span>4,818</span><span>5,143 <em>（所需最后一轮）</em></span></div>
-      <div class="funnel-row"><span>第4轮完成</span><span>4,509</span><span>—</span></div>
-      <div class="funnel-row funnel-final"><span>第5轮完成 <em>（所需最后一轮）</em></span><span>4,262</span><span>—</span></div>
+      <div class="funnel-row funnel-head"><span>阶段</span><span>Panel 28</span><span>Panel 29</span></div>
+      <div class="funnel-row"><span>NHIS 抽样户数</span><span>9,800</span><span>10,424</span></div>
+      <div class="funnel-row"><span>实际投入 MEPS 户数</span><span>9,774</span><span>10,402</span></div>
+      <div class="funnel-row"><span>第1轮完成</span><span>6,527</span><span>6,537</span></div>
+      <div class="funnel-row"><span>第2轮完成</span><span>5,766</span><span>5,674</span></div>
+      <div class="funnel-row"><span>第3轮完成</span><span>5,143</span><span>4,894 <em>（所需最后一轮）</em></span></div>
+      <div class="funnel-row"><span>第4轮完成</span><span>4,812</span><span>—</span></div>
+      <div class="funnel-row funnel-final"><span>第5轮完成 <em>（所需最后一轮）</em></span><span>4,582</span><span>—</span></div>
     </div>
 
     <div class="prose lang-en">
       <p>
-        <strong>4,262 + 5,143 = 9,405</strong> households (technically "Reporting Units," which can be more
+        <strong>4,582 + 4,894 = 9,476</strong> households (technically "Reporting Units," which can be more
         granular than a physical household) completed every round required of them — an overall unweighted
-        <strong>response rate of 26.1%</strong> (Panel 27: 24.1%, Panel 28: 27.4%, combined by weighting them 0.40
-        / 0.60). From RU to person: those 9,405 completing households contained <strong>18,463</strong> people who
-        ended up with a positive final weight (<code>PERWT23F</code>) — averaging just under 2 people per
-        household, which is why the final person count lands close to the household counts above rather than far
-        above them.
+        <strong>response rate of 24.4%</strong> (Panel 28: 24.2% through Round 5, Panel 29: 24.6% through Round 3,
+        combined by weighting them 0.44 / 0.56). From RU to person: <strong>18,683</strong> people ended up with a
+        positive final weight (<code>PERWT24F</code>) — just under 2 people per completing household, which is
+        why the final person count lands close to the household counts above rather than far above them.
       </p>
-      <p class="citation">Source: <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h251/h251doc.pdf" target="_blank" rel="noopener">h251doc.pdf</a> §3.2, Table 19.</p>
+      <p class="citation">Source: <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h256/h256doc.pdf" target="_blank" rel="noopener">h256doc.pdf</a> §3.2, Table 21 (pp. C-151–C-152), §3.2.2–3.2.4; person count §C 2.0 (p. C-2).</p>
     </div>
     <div class="prose lang-zh">
       <p>
-        <strong>4,262 + 5,143 = 9,405</strong> 户（严格来说是"申报单位 RU"，可能比物理意义上的一户更细）完成了各自
-        所需的全部轮次——整体未加权<strong>应答率为26.1%</strong>（Panel 27为24.1%，Panel 28为27.4%，按0.40/0.60
-        加权合并）。从 RU 到人：这9,405户完成访谈的家庭里，共有 <strong>18,463</strong> 人最终拥有正的权重
-        （<code>PERWT23F</code>）——平均每户略少于2人，这就是为什么最终的人数会落在和户数相近的量级，而不是远
-        高于户数。
+        <strong>4,582 + 4,894 = 9,476</strong> 户（严格来说是"申报单位 RU"，可能比物理意义上的一户更细）完成了各自
+        所需的全部轮次——整体未加权<strong>应答率为24.4%</strong>（Panel 28 截至第5轮为24.2%，Panel 29 截至第3轮为24.6%，
+        按0.44/0.56加权合并）。从 RU 到人：最终有 <strong>18,683</strong> 人拥有正的权重（<code>PERWT24F</code>）——
+        平均每户完成访谈的家庭略少于2人，这就是为什么最终的人数会落在和户数相近的量级，而不是远高于户数。
       </p>
-      <p class="citation">资料来源：<a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h251/h251doc.pdf" target="_blank" rel="noopener">h251doc.pdf</a> §3.2，Table 19。</p>
+      <p class="citation">资料来源：<a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h256/h256doc.pdf" target="_blank" rel="noopener">h256doc.pdf</a> §3.2，Table 21（第 C-151–C-152 页）、§3.2.2–3.2.4；人数见 §C 2.0（第 C-2 页）。</p>
     </div>
 
     <div class="prose lang-en">
       <p>
-        The year-over-year decline below isn't just "a different panel happened to be smaller" — AHRQ documents a
-        specific cause. In its own words: <em>"MEPS has been substantially affected by the pandemic... One effect
-        of the pandemic is the significantly lower response rates... analysts... should continue to exercise
-        caution when interpreting estimates and assessing analyses, especially for data collected from 2020
-        through 2022. This includes the comparison of such estimates to those of other years and corresponding
-        trend analyses."</em> AHRQ's sample design modifications made to compensate ended in 2022, but response
-        rates themselves haven't recovered to pre-pandemic levels — this is a broader trend across nearly all U.S.
-        government surveys in this period, not unique to MEPS.
+        The sample sizes below span the pandemic years. AHRQ's 2024 documentation says: <em>"Like most surveys,
+        MEPS has been substantially affected by the COVID-19 pandemic. One effect of the pandemic is significantly
+        lower response rates, which might differentially exclude households more likely to experience hospital
+        inpatient stays. The demographic shifts on MEPS between 2019 and 2022 suggest a more educated,
+        higher-income, older MEPS sample... Both effects caused by the COVID-19 pandemic have been recovering
+        since 2023. Thus, concerns about potential bias due to these shifts no longer apply to data collected in
+        this PUF."</em> It still advises that analysts <em>"should continue to exercise caution when interpreting
+        estimates and assessing analyses, especially for comparing estimates with data collected from 2020 through
+        2022 and corresponding trend analyses."</em>
       </p>
-      <p class="citation">Source: <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h251/h251doc.pdf" target="_blank" rel="noopener">h251doc.pdf</a> §3.1.2, "Discussion of Pandemic Effects on Quality of MEPS Data."</p>
+      <p class="citation">Source: <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h256/h256doc.pdf" target="_blank" rel="noopener">h256doc.pdf</a> §3.1.2, "Discussion of Pandemic Effects on Quality of MEPS Data" (pp. C-149–C-150).</p>
     </div>
     <div class="prose lang-zh">
       <p>
-        下面这个逐年下降的趋势，不只是"刚好换了个更小的批次"这么简单——AHRQ 自己记录了具体原因。原文是：
-        <em>"MEPS has been substantially affected by the pandemic... One effect of the pandemic is the
-        significantly lower response rates... analysts... should continue to exercise caution when interpreting
-        estimates and assessing analyses, especially for data collected from 2020 through 2022. This includes the
-        comparison of such estimates to those of other years and corresponding trend analyses."</em>
-        （"MEPS 受到疫情的显著影响……疫情带来的影响之一就是应答率明显走低……分析人员在解读估计值时应格外谨慎，
-        尤其是2020至2022年采集的数据……这也包括与其他年份做比较、做趋势分析的情况。"）AHRQ 为应对疫情做的抽样
-        设计调整在2022年就结束了，但应答率本身并没有恢复到疫情前的水平——这是同期几乎所有美国政府调查都遇到的
-        更普遍的趋势，并非 MEPS 独有。
+        下面的样本量跨越了疫情年份。AHRQ 2024年文档原文是：<em>"Like most surveys, MEPS has been substantially
+        affected by the COVID-19 pandemic. One effect of the pandemic is significantly lower response rates, which
+        might differentially exclude households more likely to experience hospital inpatient stays. The demographic
+        shifts on MEPS between 2019 and 2022 suggest a more educated, higher-income, older MEPS sample... Both
+        effects caused by the COVID-19 pandemic have been recovering since 2023. Thus, concerns about potential bias
+        due to these shifts no longer apply to data collected in this PUF."</em>
+        （"和大多数调查一样，MEPS 受到新冠疫情的显著影响。影响之一是应答率明显走低，这可能会不成比例地漏掉更可能
+        住院的家庭。2019至2022年间 MEPS 样本的人口构成变化，显示样本变得学历更高、收入更高、年龄更大……这两种由疫情
+        带来的影响自2023年以来一直在恢复。因此，对这些变化可能造成偏差的担忧，已不再适用于本文件的数据。"）
+        文档同时提醒，分析人员<em>"should continue to exercise caution... especially for comparing estimates with
+        data collected from 2020 through 2022 and corresponding trend analyses"</em>（"仍应保持谨慎……尤其是与
+        2020至2022年采集的数据做比较、做趋势分析时"）。
       </p>
-      <p class="citation">资料来源：<a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h251/h251doc.pdf" target="_blank" rel="noopener">h251doc.pdf</a> §3.1.2，"Discussion of Pandemic Effects on Quality of MEPS Data"。</p>
+      <p class="citation">资料来源：<a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h256/h256doc.pdf" target="_blank" rel="noopener">h256doc.pdf</a> §3.1.2，"Discussion of Pandemic Effects on Quality of MEPS Data"（第 C-149–C-150 页）。</p>
     </div>
 
     <div class="sample-table lang-en">
-      <div class="sample-row sample-head"><span>Year</span><span>Sample (N)</span></div>
+      <div class="sample-row sample-head"><span>Year</span><span>Persons with positive weight (N)</span></div>
       <div class="sample-row"><span>2021</span><span>27,332</span></div>
       <div class="sample-row"><span>2022</span><span>21,747</span></div>
       <div class="sample-row"><span>2023</span><span>18,463</span></div>
+      <div class="sample-row"><span>2024</span><span>18,683</span></div>
     </div>
     <div class="sample-table lang-zh">
-      <div class="sample-row sample-head"><span>年份</span><span>样本量（N，人）</span></div>
+      <div class="sample-row sample-head"><span>年份</span><span>正权重人数（N）</span></div>
       <div class="sample-row"><span>2021</span><span>27,332</span></div>
       <div class="sample-row"><span>2022</span><span>21,747</span></div>
       <div class="sample-row"><span>2023</span><span>18,463</span></div>
+      <div class="sample-row"><span>2024</span><span>18,683</span></div>
     </div>
+    <p class="citation lang-en">Counted from each year's AHRQ Full-Year Consolidated file (persons with PERWTyyF &gt; 0): HC-233 (2021), HC-243 (2022), HC-251 (2023), HC-256 (2024). The 2023 and 2024 counts match AHRQ's documentation (h251doc / h256doc §C 2.0).</p>
+    <p class="citation lang-zh">按各年 AHRQ 年度合并文件统计（PERWTyyF &gt; 0 的人数）：HC-233（2021）、HC-243（2022）、HC-251（2023）、HC-256（2024）。2023与2024年数字与 AHRQ 官方文档一致（h251doc / h256doc §C 2.0）。</p>
 
     <div class="prose lang-en">
       <p>
-        This explorer's <strong>18,640</strong> figure is the inscope-respondent count before the final
-        person-weight cut; <strong>18,463</strong> of those have a positive final weight
-        (<code>PERWT23F</code>) and are the set AHRQ says to use for U.S.-population-level estimates. All
-        statistics in this explorer are <strong>unweighted</strong> — raw respondent counts, not projected
-        national totals. Weighting exists specifically to correct for the panel design's uneven sampling and
-        non-response, so treat any percentage here as "share of respondents," not "share of the U.S. population."
+        This explorer's <strong>18,867</strong> figure counts the respondents in scope for 2024
+        (<code>INSCOP24</code> = 1). AHRQ's set for U.S.-population-level estimates is a different cut: the
+        <strong>18,683</strong> persons with a positive final weight (<code>PERWT24F</code>). The two overlap
+        but aren't nested — 18,435 persons are in both. All statistics in this explorer are
+        <strong>unweighted</strong> — raw respondent counts, not projected national totals. Weighting exists
+        specifically to correct for the panel design's uneven sampling and non-response, so treat any percentage
+        here as "share of respondents," not "share of the U.S. population."
       </p>
-      <p class="citation">Source: <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h251/h251doc.pdf" target="_blank" rel="noopener">h251doc.pdf</a> §C 2.0.</p>
+      <p class="citation">Source: <a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h256/h256doc.pdf" target="_blank" rel="noopener">h256doc.pdf</a> §C 2.0 ("data for persons with a positive person-level weight can be used to make estimates for the U.S. civilian noninstitutionalized population for 2024," p. C-2); the 18,867 and 18,435 counts are from HC-256 itself.</p>
     </div>
     <div class="prose lang-zh">
       <p>
-        本探索工具里的 <strong>18,640</strong> 这个数字，是在做最终人物权重筛选之前的"调查范围内受访者"计数；其中
-        <strong>18,463</strong> 人拥有正的最终权重（<code>PERWT23F</code>），这是 AHRQ 官方建议用来做全美人口层面
-        估计的样本集合。本探索工具里的所有统计都是<strong>未加权</strong>的——是原始受访者计数，不是推算出的全国
-        总量。加权的存在正是为了修正批次设计里不均匀的抽样和无应答问题，所以这里出现的任何百分比，都应该理解为
-        "受访者中的占比"，而不是"美国全体人口中的占比"。
+        本探索工具里的 <strong>18,867</strong> 这个数字，统计的是2024年"在调查范围内"的受访者（<code>INSCOP24</code>
+        = 1）。AHRQ 用来做全美人口层面估计的是另一个口径：拥有正的最终权重（<code>PERWT24F</code>）的
+        <strong>18,683</strong> 人。两者有重叠但并非包含关系——同时满足两个条件的有18,435人。本探索工具里的所有
+        统计都是<strong>未加权</strong>的——是原始受访者计数，不是推算出的全国总量。加权的存在正是为了修正批次设计里
+        不均匀的抽样和无应答问题，所以这里出现的任何百分比，都应该理解为"受访者中的占比"，而不是"美国全体人口中的占比"。
       </p>
-      <p class="citation">资料来源：<a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h251/h251doc.pdf" target="_blank" rel="noopener">h251doc.pdf</a> §C 2.0。</p>
+      <p class="citation">资料来源：<a href="https://meps.ahrq.gov/data_stats/download_data/pufs/h256/h256doc.pdf" target="_blank" rel="noopener">h256doc.pdf</a> §C 2.0（"data for persons with a positive person-level weight can be used to make estimates for the U.S. civilian noninstitutionalized population for 2024"，第 C-2 页）；18,867 与 18,435 两个数字直接由 HC-256 数据统计。</p>
     </div>
 
     <a href="/research/meps" class="cta-btn lang-en">Enter the Explorer →</a>
