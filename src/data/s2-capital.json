@@ -30,8 +30,8 @@
     {
       "ticker": "MRK",
       "name": "Merck & Co.",
-      "lastPrice": 144.56,
-      "lastPriceDate": "2026-12-04",
+      "lastPrice": 143.05,
+      "lastPriceDate": "2026-12-07",
       "country": "US",
       "currency": "USD"
     }
@@ -44,8 +44,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 659.67,
-      "lastPrice": 728.08,
-      "lastPriceDate": "2026-12-04",
+      "lastPrice": 721.14,
+      "lastPriceDate": "2026-12-07",
       "country": "US",
       "group": "broad",
       "label": "S&P 500",
@@ -94,8 +94,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 136.16,
-      "lastPrice": 185.38,
-      "lastPriceDate": "2026-12-04",
+      "lastPrice": 185.34,
+      "lastPriceDate": "2026-12-07",
       "country": "US",
       "group": "sector",
       "label": "Health Care (XLV)",
@@ -110,8 +110,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 141.19,
-      "lastPrice": 228.32,
-      "lastPriceDate": "2026-12-04",
+      "lastPrice": 226.25,
+      "lastPriceDate": "2026-12-07",
       "country": "US",
       "group": "sector",
       "label": "Nasdaq Biotech (IBB)",
@@ -143,14 +143,14 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 17.2,
       "baseFx": 0.12861,
-      "lastPrice": 14.71,
-      "lastPriceDate": "2026-12-04",
+      "lastPrice": 14.84,
+      "lastPriceDate": "2026-12-07",
       "country": "HK",
       "group": "sector",
       "label": "HK Biotech",
       "color": "#C7609B",
       "currency": "HKD",
-      "lastFx": 0.127647
+      "lastFx": 0.127664
     }
   ],
   "trades": [
@@ -5814,6 +5814,20 @@
         "IBB": 228.32,
         "512010.SS": 0.057658,
         "3069.HK": 1.877687
+      }
+    },
+    {
+      "date": "2026-12-07",
+      "value": 120531625.02,
+      "cash": 84485170.77,
+      "benchmarks": {
+        "SPY": 721.14,
+        "510300.SS": 0.611686,
+        "2828.HK": 9.779062,
+        "XLV": 185.34,
+        "IBB": 226.25,
+        "512010.SS": 0.05757,
+        "3069.HK": 1.894789
       }
     }
   ],
