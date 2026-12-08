@@ -67,7 +67,7 @@
   - Env vars required: `CLOUDFLARE_API_TOKEN`, `CF_ACCOUNT_ID`, `KV_NAMESPACE_ID` (set in `~/.zshrc`)
   - KV namespace ID: `253d0a90d7084d3e8794f636b02f7719`
 - **Cloudflare KV binding name:** `JOURNEY_AUTH` (declared in Cloudflare dashboard; referenced as `env.JOURNEY_AUTH` in middleware)
-- **Debug endpoints still active:** ⚠️ `?dbg=1` on any protected route dumps cookie state in plain text (`cookie: ..., pw: ..., kv: FOUND/NULL`). Intended for iPad debugging; never removed. Safe to delete from `functions/_middleware.js` before next production push.
+- **Debug endpoint `?dbg=1`:** removed in s92. No passcodes are stored in this repo — all live in Cloudflare KV (`pw:*` for Journey, `gate:<slug>:*` for Organon and other private pages).
 
 ---
 

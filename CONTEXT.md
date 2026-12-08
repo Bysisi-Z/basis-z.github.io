@@ -244,7 +244,8 @@ All 40 real pages checked headless at 375 / 390 (phone) and 768 / 1024 (iPad), p
 
 - **Auth:** Cloudflare Pages Functions (`functions/_middleware.js`). Cookie `jauthv2`, KV binding `JOURNEY_AUTH` (namespace `253d0a90d7084d3e8794f636b02f7719`). Protects `/career`, `/explorer`, `/cv`.
 - **Passcode management:** `node scripts/add-password.js <code> <days>` · `node scripts/lockdown.js` (emergency wipe). Script is whole-days only — for an exact expiry date use the KV API directly (see `HANDOFF_CLAUDE.md`). s86: codes rotated, one active until 2026-12-31. s92 (2026-12-07): second code added, active until 2027-12-31 (codes themselves not recorded in repo). Env vars in `~/.zshrc`: `CLOUDFLARE_API_TOKEN`, `CF_ACCOUNT_ID`, `KV_NAMESPACE_ID`.
-- **⚠️ Debug endpoint:** `?dbg=1` on protected routes dumps cookie state — remove from middleware before next public share.
+- **Debug endpoint `?dbg=1`:** removed s92.
+- **No passcodes in this repo (s92):** Organon now uses the same KV gate as `/corridor-notes` (`gate:organon:<code>`, cookie `ognv2`); the old hard-coded Organon passcode and the forgeable `oauthv1=ok` cookie are gone (old code is still in git history, so it was retired, not just moved). Journey codes were always KV-only.
 - **GitHub Actions:** deleted s83 (was deploying to GitHub Pages — security bypass). GitHub Pages now disabled.
 - **Contact email:** `sisi.zhang.ch@gmail.com` (updated everywhere s72; was giselle.z1989@gmail.com).
 - **Search:** Pagefind (`astro-pagefind`) — full-site index built at `npm run build`.
