@@ -117,6 +117,7 @@ Protected routes also: `/explorer` (🔒), `/cv` (🔒).
 - **Wandering:** preface first sentence → "我长期保持着写作的习惯" / "I have long kept up a habit of writing".
 - **MEPS (user said yes to all 3 open points):** 2023 AHRQ value labels backfilled; HRT page now 2020–2024 (+ classification fixes); overview page moved to 2024 (HC-256), every number re-checked against h256doc. Details → `CONTEXT_RESEARCH.md` "s92 follow-ups".
 - **Paused:** plain-language descriptions for all MEPS explorer variables (see Pending → Medium).
+- **`/corridor-notes` (s92, owner-only):** KV-gated private page listed under Industry Research Series 01. Page HTML and passcode live only in Cloudflare KV (`page:corridor-notes`, `gate:corridor-notes:<code>` in the JOURNEY_AUTH namespace) — nothing in this public repo. Served by `gatedKvPage()` in `functions/_middleware.js` (cookie `cnv1`, path-scoped, `no-store`, `noindex`). To update: PUT new HTML to the `page:corridor-notes` KV key. Never add its content or code to the repo.
 
 ## Session 91 summary (2026-11-25)
 - **Nature:** Engadin +2 (Val Roseg); Rigi +6; Caumasee −3; Matterhorn −8 (incl. old cover DSC08211 → new cover DSC08221, `coverPosition 50% 40%`; `/trails` marker thumbnail updated too).
@@ -242,7 +243,7 @@ All 40 real pages checked headless at 375 / 390 (phone) and 768 / 1024 (iPad), p
 ## 7. Infrastructure
 
 - **Auth:** Cloudflare Pages Functions (`functions/_middleware.js`). Cookie `jauthv2`, KV binding `JOURNEY_AUTH` (namespace `253d0a90d7084d3e8794f636b02f7719`). Protects `/career`, `/explorer`, `/cv`.
-- **Passcode management:** `node scripts/add-password.js <code> <days>` · `node scripts/lockdown.js` (emergency wipe). Script is whole-days only — for an exact expiry date use the KV API directly (see `HANDOFF_CLAUDE.md`). s86: codes rotated, one active until 2026-12-31. Env vars in `~/.zshrc`: `CLOUDFLARE_API_TOKEN`, `CF_ACCOUNT_ID`, `KV_NAMESPACE_ID`.
+- **Passcode management:** `node scripts/add-password.js <code> <days>` · `node scripts/lockdown.js` (emergency wipe). Script is whole-days only — for an exact expiry date use the KV API directly (see `HANDOFF_CLAUDE.md`). s86: codes rotated, one active until 2026-12-31. s92 (2026-12-07): second code added, active until 2027-12-31 (codes themselves not recorded in repo). Env vars in `~/.zshrc`: `CLOUDFLARE_API_TOKEN`, `CF_ACCOUNT_ID`, `KV_NAMESPACE_ID`.
 - **⚠️ Debug endpoint:** `?dbg=1` on protected routes dumps cookie state — remove from middleware before next public share.
 - **GitHub Actions:** deleted s83 (was deploying to GitHub Pages — security bypass). GitHub Pages now disabled.
 - **Contact email:** `sisi.zhang.ch@gmail.com` (updated everywhere s72; was giselle.z1989@gmail.com).
