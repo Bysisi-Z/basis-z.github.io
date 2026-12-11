@@ -30,8 +30,8 @@
     {
       "ticker": "MRK",
       "name": "Merck & Co.",
-      "lastPrice": 141.91,
-      "lastPriceDate": "2026-12-09",
+      "lastPrice": 139.48,
+      "lastPriceDate": "2026-12-10",
       "country": "US",
       "currency": "USD"
     }
@@ -44,8 +44,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 659.67,
-      "lastPrice": 724.75,
-      "lastPriceDate": "2026-12-09",
+      "lastPrice": 703.5,
+      "lastPriceDate": "2026-12-10",
       "country": "US",
       "group": "broad",
       "label": "S&P 500",
@@ -61,14 +61,14 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 4.596,
       "baseFx": 0.140615,
-      "lastPrice": 4.088,
-      "lastPriceDate": "2026-12-08",
+      "lastPrice": 4.069,
+      "lastPriceDate": "2026-12-09",
       "country": "CN",
       "group": "broad",
       "label": "CSI 300",
       "color": "#2EA36B",
       "currency": "CNY",
-      "lastFx": 0.150013
+      "lastFx": 0.149828
     },
     {
       "ticker": "2828.HK",
@@ -78,14 +78,14 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 94.52,
       "baseFx": 0.12861,
-      "lastPrice": 77.74,
-      "lastPriceDate": "2026-12-08",
+      "lastPrice": 77.12,
+      "lastPriceDate": "2026-12-09",
       "country": "HK",
       "group": "broad",
       "label": "HSCEI",
       "color": "#C7609B",
       "currency": "HKD",
-      "lastFx": 0.12764
+      "lastFx": 0.127696
     },
     {
       "ticker": "XLV",
@@ -94,8 +94,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 136.16,
-      "lastPrice": 183.81,
-      "lastPriceDate": "2026-12-09",
+      "lastPrice": 179.64,
+      "lastPriceDate": "2026-12-10",
       "country": "US",
       "group": "sector",
       "label": "Health Care (XLV)",
@@ -110,8 +110,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 141.19,
-      "lastPrice": 225.33,
-      "lastPriceDate": "2026-12-09",
+      "lastPrice": 219.05,
+      "lastPriceDate": "2026-12-10",
       "country": "US",
       "group": "sector",
       "label": "Nasdaq Biotech (IBB)",
@@ -126,14 +126,14 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 0.43,
       "baseFx": 0.140615,
-      "lastPrice": 0.393,
-      "lastPriceDate": "2026-12-08",
+      "lastPrice": 0.386,
+      "lastPriceDate": "2026-12-09",
       "country": "CN",
       "group": "sector",
       "label": "CSI 300 Health Care",
       "color": "#2EA36B",
       "currency": "CNY",
-      "lastFx": 0.150013
+      "lastFx": 0.149828
     },
     {
       "ticker": "3069.HK",
@@ -143,14 +143,14 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 17.2,
       "baseFx": 0.12861,
-      "lastPrice": 15.14,
-      "lastPriceDate": "2026-12-08",
+      "lastPrice": 14.89,
+      "lastPriceDate": "2026-12-09",
       "country": "HK",
       "group": "sector",
       "label": "HK Biotech",
       "color": "#C7609B",
       "currency": "HKD",
-      "lastFx": 0.12764
+      "lastFx": 0.127696
     }
   ],
   "trades": [
@@ -1559,6 +1559,10 @@
       [
         "2026-12-09",
         4.243
+      ],
+      [
+        "2026-12-10",
+        4.24
       ]
     ]
   },
@@ -5858,12 +5862,26 @@
       "cash": 84505096.36,
       "benchmarks": {
         "SPY": 724.75,
-        "510300.SS": 0.612497,
-        "2828.HK": 9.927087,
+        "510300.SS": 0.60965,
+        "2828.HK": 9.847916,
         "XLV": 183.81,
         "IBB": 225.33,
-        "512010.SS": 0.058882,
-        "3069.HK": 1.933317
+        "512010.SS": 0.057834,
+        "3069.HK": 1.901393
+      }
+    },
+    {
+      "date": "2026-12-10",
+      "value": 119661916.99,
+      "cash": 84515049.19,
+      "benchmarks": {
+        "SPY": 703.5,
+        "510300.SS": 0.609687,
+        "2828.HK": 9.853005,
+        "XLV": 179.64,
+        "IBB": 219.05,
+        "512010.SS": 0.057837,
+        "3069.HK": 1.902376
       }
     }
   ],
@@ -5931,10 +5949,6 @@
     ],
     "series": {
       "CHF": [
-        [
-          "2025-12-09",
-          1.239713
-        ],
         [
           "2025-12-10",
           1.240849
@@ -6970,13 +6984,13 @@
         [
           "2026-12-09",
           1.168484
+        ],
+        [
+          "2026-12-10",
+          1.17177
         ]
       ],
       "EUR": [
-        [
-          "2025-12-09",
-          1.164144
-        ],
         [
           "2025-12-10",
           1.162831
@@ -8012,13 +8026,13 @@
         [
           "2026-12-09",
           1.086602
+        ],
+        [
+          "2026-12-10",
+          1.089206
         ]
       ],
       "HKD": [
-        [
-          "2025-12-09",
-          0.128528
-        ],
         [
           "2025-12-10",
           0.128496
@@ -9054,13 +9068,13 @@
         [
           "2026-12-09",
           0.127696
+        ],
+        [
+          "2026-12-10",
+          0.127762
         ]
       ],
       "CNY": [
-        [
-          "2025-12-09",
-          0.141423
-        ],
         [
           "2025-12-10",
           0.141577
@@ -10096,6 +10110,10 @@
         [
           "2026-12-09",
           0.149828
+        ],
+        [
+          "2026-12-10",
+          0.149837
         ]
       ]
     }
