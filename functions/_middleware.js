@@ -102,7 +102,7 @@ async function gatedKvPage({ request, env, next }, url, { slug, cookieName, titl
   if (request.method === 'POST') {
     const password = await readPassword(request);
     if (await valid(password)) {
-      const dest = serveStatic ? url.pathname : `/${slug}`;
+      const dest = serveStatic ? url.pathname : (pageKey(slug, url) ? url.pathname : `/${slug}`);
       const cookiePath = serveStatic ? '/' : `/${slug}`;
       return html(
         `<!DOCTYPE html><html><head><meta charset="UTF-8"><meta http-equiv="refresh" content="0;url=${dest}"></head><body><script>location.replace(${JSON.stringify(dest)})</script></body></html>`,
@@ -121,11 +121,20 @@ async function gatedKvPage({ request, env, next }, url, { slug, cookieName, titl
       out.headers.set('X-Robots-Tag', 'noindex, nofollow');
       return out;
     }
-    const page = await KV.get(`page:${slug}`);
+    const key = pageKey(slug, url);
+    if (!key) return new Response('Not found', { status: 404, headers: base });
+    const page = await KV.get(key);
     if (page) return html(page);
     return new Response('Not found', { status: 404, headers: base });
   }
   return html(renderGateForm(title, null));
+}
+
+// /slug -> page:slug ; /slug/<sub> -> page:slug:<sub> (sub pages share the same gate and cookie)
+function pageKey(slug, url) {
+  const rest = url.pathname.slice(slug.length + 1).replace(/^\/+|\/+$/g, '');
+  if (!rest) return `page:${slug}`;
+  return /^[a-z0-9-]{1,40}$/.test(rest) ? `page:${slug}:${rest}` : null;
 }
 
 function renderGateForm(title, error) {
