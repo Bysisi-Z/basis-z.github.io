@@ -30,8 +30,8 @@
     {
       "ticker": "MRK",
       "name": "Merck & Co.",
-      "lastPrice": 139.17,
-      "lastPriceDate": "2026-12-11",
+      "lastPrice": 138.99,
+      "lastPriceDate": "2026-12-14",
       "country": "US",
       "currency": "USD"
     }
@@ -44,8 +44,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 659.67,
-      "lastPrice": 705.29,
-      "lastPriceDate": "2026-12-11",
+      "lastPrice": 697.43,
+      "lastPriceDate": "2026-12-14",
       "country": "US",
       "group": "broad",
       "label": "S&P 500",
@@ -94,8 +94,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 136.16,
-      "lastPrice": 179.46,
-      "lastPriceDate": "2026-12-11",
+      "lastPrice": 178.4,
+      "lastPriceDate": "2026-12-14",
       "country": "US",
       "group": "sector",
       "label": "Health Care (XLV)",
@@ -110,8 +110,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 141.19,
-      "lastPrice": 218.49,
-      "lastPriceDate": "2026-12-11",
+      "lastPrice": 217.43,
+      "lastPriceDate": "2026-12-14",
       "country": "US",
       "group": "sector",
       "label": "Nasdaq Biotech (IBB)",
@@ -1567,6 +1567,10 @@
       [
         "2026-12-11",
         4.245
+      ],
+      [
+        "2026-12-14",
+        4.263
       ]
     ]
   },
@@ -5901,6 +5905,20 @@
         "512010.SS": 0.0581,
         "3069.HK": 1.881782
       }
+    },
+    {
+      "date": "2026-12-14",
+      "value": 119578356.59,
+      "cash": 84554961.44,
+      "benchmarks": {
+        "SPY": 697.43,
+        "510300.SS": 0.609005,
+        "2828.HK": 9.897447,
+        "XLV": 178.4,
+        "IBB": 217.43,
+        "512010.SS": 0.0581,
+        "3069.HK": 1.882431
+      }
     }
   ],
   "news": [
@@ -6998,6 +7016,10 @@
         [
           "2026-12-11",
           1.156003
+        ],
+        [
+          "2026-12-14",
+          1.159259
         ]
       ],
       "EUR": [
@@ -8032,6 +8054,10 @@
         [
           "2026-12-11",
           1.076195
+        ],
+        [
+          "2026-12-14",
+          1.078493
         ]
       ],
       "HKD": [
@@ -9066,6 +9092,10 @@
         [
           "2026-12-11",
           0.127665
+        ],
+        [
+          "2026-12-14",
+          0.127709
         ]
       ],
       "CNY": [
@@ -10099,6 +10129,10 @@
         ],
         [
           "2026-12-11",
+          0.149743
+        ],
+        [
+          "2026-12-14",
           0.149743
         ]
       ]
