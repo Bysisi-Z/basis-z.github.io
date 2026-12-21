@@ -337,6 +337,15 @@
       "exDate": "2026-12-18",
       "amount": 2.337,
       "source": "yahoo"
+    },
+    {
+      "type": "DIVIDEND",
+      "ticker": "3069.HK",
+      "exDate": "2026-12-21",
+      "amount": 0.03,
+      "currency": "HKD",
+      "fxRate": 0.127645,
+      "source": "yahoo"
     }
   ],
   "rates": {
@@ -1608,6 +1617,10 @@
       [
         "2026-12-18",
         4.29
+      ],
+      [
+        "2026-12-21",
+        4.303
       ]
     ]
   },
