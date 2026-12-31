@@ -30,8 +30,8 @@
     {
       "ticker": "MRK",
       "name": "Merck & Co.",
-      "lastPrice": 138.08,
-      "lastPriceDate": "2026-12-29",
+      "lastPrice": 137.2,
+      "lastPriceDate": "2026-12-30",
       "country": "US",
       "currency": "USD"
     }
@@ -44,8 +44,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 659.67,
-      "lastPrice": 736.27,
-      "lastPriceDate": "2026-12-29",
+      "lastPrice": 729.61,
+      "lastPriceDate": "2026-12-30",
       "country": "US",
       "group": "broad",
       "label": "S&P 500",
@@ -61,8 +61,8 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 4.596,
       "baseFx": 0.140615,
-      "lastPrice": 3.988,
-      "lastPriceDate": "2026-12-29",
+      "lastPrice": 4.032,
+      "lastPriceDate": "2026-12-30",
       "country": "CN",
       "group": "broad",
       "label": "CSI 300",
@@ -78,14 +78,14 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 94.52,
       "baseFx": 0.12861,
-      "lastPrice": 78.74,
-      "lastPriceDate": "2026-12-29",
+      "lastPrice": 79.7,
+      "lastPriceDate": "2026-12-30",
       "country": "HK",
       "group": "broad",
       "label": "HSCEI",
       "color": "#C7609B",
       "currency": "HKD",
-      "lastFx": 0.127585
+      "lastFx": 0.12757
     },
     {
       "ticker": "XLV",
@@ -94,8 +94,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 136.16,
-      "lastPrice": 181.71,
-      "lastPriceDate": "2026-12-29",
+      "lastPrice": 180.7,
+      "lastPriceDate": "2026-12-30",
       "country": "US",
       "group": "sector",
       "label": "Health Care (XLV)",
@@ -110,8 +110,8 @@
       "baseDate": "2025-09-24",
       "baseConvention": "Intraday low (demo)",
       "basePrice": 141.19,
-      "lastPrice": 220.34,
-      "lastPriceDate": "2026-12-29",
+      "lastPrice": 218.23,
+      "lastPriceDate": "2026-12-30",
       "country": "US",
       "group": "sector",
       "label": "Nasdaq Biotech (IBB)",
@@ -126,8 +126,8 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 0.43,
       "baseFx": 0.140615,
-      "lastPrice": 0.38,
-      "lastPriceDate": "2026-12-29",
+      "lastPrice": 0.385,
+      "lastPriceDate": "2026-12-30",
       "country": "CN",
       "group": "sector",
       "label": "CSI 300 Health Care",
@@ -143,14 +143,14 @@
       "baseConvention": "Intraday low (demo)",
       "basePrice": 17.2,
       "baseFx": 0.12861,
-      "lastPrice": 14.83,
-      "lastPriceDate": "2026-12-29",
+      "lastPrice": 14.92,
+      "lastPriceDate": "2026-12-30",
       "country": "HK",
       "group": "sector",
       "label": "HK Biotech",
       "color": "#C7609B",
       "currency": "HKD",
-      "lastFx": 0.127585
+      "lastFx": 0.12757
     }
   ],
   "trades": [
@@ -6139,6 +6139,20 @@
         "IBB": 220.34,
         "512010.SS": 0.056672,
         "3069.HK": 1.892086
+      }
+    },
+    {
+      "date": "2026-12-30",
+      "value": 119478177.59,
+      "cash": 84905835.59,
+      "benchmarks": {
+        "SPY": 729.61,
+        "510300.SS": 0.601324,
+        "2828.HK": 10.167329,
+        "XLV": 180.7,
+        "IBB": 218.23,
+        "512010.SS": 0.057418,
+        "3069.HK": 1.903344
       }
     }
   ],
